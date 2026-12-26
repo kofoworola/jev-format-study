@@ -1,0 +1,5 @@
+who,format,accuracy,fpr,fnr,auroc,accuracy 95%,median_seconds,usd_per_1000
+LLM judge,raw,0.9625,0.075,0.0,1.0,0.925–1.000,0.9504999999999999,3.68775
+LLM judge,lines+readable+implied,0.9875,0.025,0.0,1.0,0.963–1.000,0.903,3.3353062499999995
+Jev,raw,0.9125,0.0,0.175,0.940625,0.850–0.963,0.251,0.03890355
+Jev,lines+readable+implied,1.0,0.0,0.0,1.0,1.000–1.000,0.2555,0.035760375000000004

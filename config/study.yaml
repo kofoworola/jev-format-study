@@ -43,4 +43,4 @@ runner:
   max_attempts: 4
   # Live runs stop when the cost of all the calls logged in results/calls/
   # reaches this amount.
-  budget_usd: 40.00
+  budget_usd: 12.00

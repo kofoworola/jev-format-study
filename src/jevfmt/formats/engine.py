@@ -19,9 +19,13 @@ FORMATS: tuple[frozenset[str], ...] = tuple(
     frozenset(p for p, on in zip(PROPERTIES, bits, strict=True) if on)
     for bits in itertools.product((False, True), repeat=len(PROPERTIES))
 )
+# The three things that "readable" does, each on its own in raw JSON. They are
+# not among the 64 formats; they show where the effect of "readable" comes from.
+PARTS = ("weekday", "local", "money")
 RAW, FULL = frozenset(), frozenset(PROPERTIES)
 # The formats that every model is compared on: raw, each property alone, all.
 COMPARED = (RAW, *(frozenset({p}) for p in PROPERTIES), FULL)
+ABLATION = tuple(frozenset({p}) for p in PARTS)
 
 WRAPPERS = ("none", "envelope", "mcp")
 SYMBOLS = {"GBP": "£", "EUR": "€", "USD": "$"}
@@ -32,12 +36,12 @@ LONG = timedelta(hours=6)  # Longer ranges are listed from 08:00 to 18:00 only.
 
 
 def name(fmt: frozenset[str]) -> str:
-    return "+".join(p for p in PROPERTIES if p in fmt) or "raw"
+    return "+".join(p for p in (*PROPERTIES, *PARTS) if p in fmt) or "raw"
 
 
 def by_name(text: str) -> frozenset[str]:
     found = frozenset() if text == "raw" else frozenset(text.split("+"))
-    if not found <= FULL:
+    if not found <= FULL | set(PARTS):
         raise ValueError(f"unknown format {text!r}")
     return found
 
@@ -167,8 +171,10 @@ class Formatter:
             return self.record(node, path, (*above, node))
         if isinstance(node, list):
             return [self.value(v, path, above) for v in node]
-        if "readable" not in self.fmt or node is None or isinstance(node, bool):
+        if node is None or isinstance(node, bool):
             return node
+        if "readable" not in self.fmt:
+            return self.part(node, path, above) if self.fmt & set(PARTS) else node
         for pattern, rule in self.rules.money.items():
             if matches(path, pattern):
                 return self.amount(self.money(node, rule, above))
@@ -179,6 +185,28 @@ class Formatter:
         if isinstance(node, str) and ISO_DATE.match(node):
             return self.day(date.fromisoformat(node))
         return node
+
+    def part(self, node: Any, path: tuple[str, ...], above: tuple[dict, ...]) -> Any:
+        """A value with only one part of "readable" applied to it."""
+        for pattern, rule in self.rules.money.items():
+            if matches(path, pattern):
+                m = self.money(node, rule, above)
+                if "money" in self.fmt and m.currency in SYMBOLS:
+                    return f"{SYMBOLS[m.currency]}{m.amount:,.2f}"
+                return node
+        t: datetime | None = None
+        if isinstance(node, int) and any(matches(path, p) for p in self.rules.unix_times):
+            t = datetime.fromtimestamp(node, UTC)
+        elif isinstance(node, str) and ISO_TIME.match(node):
+            t = datetime.fromisoformat(node)
+        elif isinstance(node, str) and ISO_DATE.match(node) and "weekday" in self.fmt:
+            return f"{node} ({date.fromisoformat(node):%A})"
+        if t is None:
+            return node
+        t = t.astimezone(self.tz)
+        if "local" in self.fmt:
+            return t.isoformat(timespec="seconds")
+        return f"{node} ({t:%A})" if "weekday" in self.fmt else node
 
     def money(self, node: Any, rule: MoneyField, above: tuple[dict, ...]) -> Money:
         currency = rule.currency
@@ -330,7 +358,7 @@ def render(
     assert isinstance(tz, ZoneInfo)
     f = Formatter(rules, tz, fmt)
     failed = rules.is_error(response)
-    shown_args = Formatter(rules, tz, fmt & {"readable", "lines"}).value(args, (), (args,))
+    shown_args = Formatter(rules, tz, fmt & {"readable", "lines", *PARTS}).value(args, (), (args,))
     body = f.value(response, (), ())
     if "clean" not in fmt:
         if "lines" in fmt and wrapper == "mcp":

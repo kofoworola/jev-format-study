@@ -1,0 +1,438 @@
+# ruff: noqa: E501
+"""Builds the tables and figures for a split from the logged scores.
+
+ANALYSIS_PLAN.md says which results are confirmatory. This calls no model.
+"""
+
+import argparse
+import json
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+from jevfmt import analysis as an
+from jevfmt.codecheck import flags
+from jevfmt.config import CALLS_DIR, RESULTS_DIR, load_study
+from jevfmt.dataset import load_cases, moment, subset
+from jevfmt.formats.engine import ABLATION, COMPARED, FORMATS, FULL, PROPERTIES, RAW, by_name, name
+from jevfmt.openrouter import read_log
+from jevfmt.perturb import TYPES
+
+BEST = "lines+readable+implied"  # Chosen on the development set.
+DRAWS = 2000
+JUDGE_PAIRS = 4  # from each action
+INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
+BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
+LABELS = {
+    "clean": "Clean: wrapper and noise removed", "lines": "Lines instead of JSON",
+    "readable": "Readable values", "split": "Ranges split by day",
+    "implied": "Implied facts stated", "times": "Ranges listed as times",
+    "wrong_value": "Wrong value", "out_of_range": "Time not available", "wrong_weekday": "Wrong weekday",
+    "unit_error": "Unit or time zone error", "contradicted_status": "Contradicted status",
+    "invented_detail": "Invented detail", "supported": "Supported (false alarms)",
+}  # fmt: skip
+NICE = {
+    "raw": "Raw JSON",
+    "readable": "Readable values only",
+    BEST: "Best on development",
+    name(FULL): "All six",
+}
+
+
+def markdown(d: pd.DataFrame, digits: int = 3) -> str:
+    def cell(v):
+        if isinstance(v, float):
+            return (
+                ""
+                if np.isnan(v)
+                else (f"{v:.1e}" if 0 < abs(v) < 10**-digits else f"{v:.{digits}f}")
+            )
+        return str(v)
+
+    rows = [
+        list(d.columns),
+        ["---"] * len(d.columns),
+        *([cell(v) for v in r] for r in d.itertuples(index=False)),
+    ]
+    return "\n".join("| " + " | ".join(r) + " |" for r in rows)
+
+
+def axes(width: float, height: float):
+    fig, ax = plt.subplots(figsize=(width, height), dpi=200)
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.spines["bottom"].set_color(GRID)
+    ax.tick_params(colors=MUTED, length=0, labelsize=9)
+    ax.set_axisbelow(True)
+    return fig, ax
+
+
+def finish(fig, ax, title: str, path, xlabel: str = "", ylabel: str = "") -> None:
+    ax.set_title(title, loc="left", fontsize=11, color=INK, pad=12)
+    ax.set_xlabel(xlabel, fontsize=9, color=MUTED)
+    ax.set_ylabel(ylabel, fontsize=9, color=MUTED)
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def dumbbell(rows, left: str, right: str, title: str, path, xlabel: str, height: float) -> None:
+    """rows: (label, left value, right value) in percent."""
+    fig, ax = axes(7, height)
+    ax.grid(axis="x", color=GRID, linewidth=0.8)
+    for y, (_, a, b) in enumerate(reversed(rows)):
+        ax.plot([a, b], [y, y], color="#c9c9c9", linewidth=2, zorder=1)
+        ax.scatter(
+            a,
+            y,
+            s=64,
+            color=ORANGE,
+            edgecolor="white",
+            linewidth=1.5,
+            zorder=2,
+            label=left if y == 0 else None,
+        )
+        ax.scatter(
+            b,
+            y,
+            s=64,
+            color=BLUE,
+            edgecolor="white",
+            linewidth=1.5,
+            zorder=3,
+            label=right if y == 0 else None,
+        )
+        low, high = sorted((a, b))
+        ax.annotate(
+            f"{low:.0f}",
+            (low, y),
+            (-8, 0),
+            textcoords="offset points",
+            ha="right",
+            va="center",
+            fontsize=8,
+            color=INK,
+        )
+        if round(low) != round(high):
+            ax.annotate(
+                f"{high:.0f}",
+                (high, y),
+                (8, 0),
+                textcoords="offset points",
+                ha="left",
+                va="center",
+                fontsize=8,
+                color=INK,
+            )
+    ax.set_yticks(range(len(rows)), [r[0] for r in reversed(rows)], color=INK)
+    ax.set_ylim(-0.6, len(rows) - 0.4)
+    ax.margins(x=0.09)
+    ax.legend(
+        frameon=False,
+        fontsize=8,
+        loc="lower left",
+        bbox_to_anchor=(0, -0.42 if height < 3 else -0.3),
+        ncol=2,
+        labelcolor=INK,
+    )
+    finish(fig, ax, title, path, xlabel)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--split", choices=["development", "test"], default="development")
+    split = parser.parse_args().split
+    study = load_study()
+    limit, seed = study.decision.threshold, study.master_seed
+    cases = load_cases(split)
+    out = RESULTS_DIR / split
+    out.mkdir(parents=True, exist_ok=True)
+    text = [
+        f"# Results on the {split} set",
+        "",
+        "Generated by `scripts/analyze.py`. Rates are between 0 and 1.",
+        "",
+    ]
+
+    def section(
+        title: str, table: pd.DataFrame, file: str, note: str = "", digits: int = 3
+    ) -> None:
+        table.to_csv(out / f"{file}.csv", index=False)
+        text.extend([f"## {title}", "", *([note, ""] if note else []), markdown(table, digits), ""])
+
+    def log_of(model: str, where: str = split) -> list[dict]:
+        return read_log(CALLS_DIR / f"{where}--{model.replace('/', '--')}.jsonl")
+
+    primary = study.decision.primary_model
+    log = log_of(primary)
+    d = an.score_table(cases, FORMATS, log)
+    right = an.wide(d, limit)
+    groups = {f: g for f, g in d.groupby("format")}
+    text += [f"{len(cases)} cases, {d['action'].nunique()} actions, {d['app'].nunique()} apps. "
+             f"Model: `{primary}`. Threshold: {limit}.", ""]  # fmt: skip
+
+    # --- confirmatory
+    effects = an.main_effects(d, limit, DRAWS, seed)
+    wins, losses, p_best = an.mcnemar(right[BEST].to_numpy(), right["raw"].to_numpy())
+    adjusted = an.holm([*effects["p"], p_best])
+    effects["p_holm"] = adjusted[:-1]
+    section("Main effect of each property (confirmatory)", effects, "main_effects",
+            "`points` is the change in accuracy in percentage points, over all combinations of the other five "
+            "properties, with a 95% interval from resampling actions. Holm's correction covers seven tests.")  # fmt: skip
+    text += [f"**{NICE[BEST]} (`{BEST}`) against raw JSON (confirmatory):** right where raw is wrong in {wins} cases, "
+             f"wrong where raw is right in {losses}. McNemar p = {p_best:.2g}, after Holm {adjusted[-1]:.2g}.", ""]  # fmt: skip
+
+    # --- every format
+    rows, thresholds = [], {}
+    dev = (
+        d
+        if split == "development"
+        else an.score_table(load_cases("development"), FORMATS, log_of(primary, "development"))
+    )
+    for f, g in dev.groupby("format"):
+        thresholds[f] = an.best_threshold(g)
+    for f, g in groups.items():
+        w, l, p = an.mcnemar(right[f].to_numpy(), right["raw"].to_numpy())  # noqa: E741
+        rows.append({"format": f, **an.metrics(g, limit), "dev_threshold": thresholds[f],
+                     "accuracy_there": an.metrics(g, thresholds[f])["accuracy"], "mean_chars": round(g["chars"].mean()),
+                     "median_seconds": g["seconds"].median(), "usd_per_1000": 1000 * g["cost"].mean(),
+                     "wins": w, "losses": l, "mcnemar_p": p})  # fmt: skip
+    every = pd.DataFrame(rows)
+    others = every["format"] != "raw"
+    every.loc[others, "mcnemar_holm"] = an.holm(list(every.loc[others, "mcnemar_p"]))
+    every = every.sort_values(["accuracy", "auroc"], ascending=False)
+    every.to_csv(out / "formats.csv", index=False)
+
+    main_formats = [*dict.fromkeys([name(f) for f in COMPARED[:-1]] + [BEST, name(FULL)])]
+    rows = []
+    for f in main_formats:
+        g, m = groups[f], an.metrics(groups[f], limit)
+        by_pair = an.intervals(g, limit, "pair", DRAWS, seed)
+        by_action = an.intervals(g, limit, "action", DRAWS, seed)
+        rows.append({"format": f, **{k: f"{m[k]:.3f} ({by_pair[k][0]:.3f}–{by_pair[k][1]:.3f})" for k in m},
+                     "accuracy, by action": f"{by_action['accuracy'][0]:.3f}–{by_action['accuracy'][1]:.3f}",
+                     "mean chars": round(g["chars"].mean())})  # fmt: skip
+    section("Main formats", pd.DataFrame(rows), "main_formats",
+            "95% intervals from resampling pairs of cases. The second accuracy interval resamples whole actions. "
+            "All 64 formats are in `formats.csv`.")  # fmt: skip
+    section("Top 10 formats (exploratory)", every.head(10)[["format", "accuracy", "fpr", "fnr", "auroc", "accuracy_there",
+            "mean_chars", "median_seconds", "usd_per_1000", "mcnemar_holm"]], "top_formats")  # fmt: skip
+
+    # --- robustness
+    rows = []
+    for label, part in (
+        ("all cases", d),
+        ("without wrong weekdays", d[d["type"] != "wrong_weekday"]),
+        ("without weekday and unit errors", d[~d["type"].isin(["wrong_weekday", "unit_error"])]),
+        ("open apps", d[~d["held_out"]]),
+        ("held-out apps", d[d["held_out"]]),
+    ):
+        if len(part) and part["action"].nunique() > 2:
+            e = an.main_effects(part, limit, DRAWS, seed).set_index("property")
+            rows.append({"cases": label, "actions": part["action"].nunique(),
+                         **{p: f"{e.points[p]:+.1f} ({e.low[p]:+.1f} to {e.high[p]:+.1f})" for p in PROPERTIES}})  # fmt: skip
+    section("Main effects in parts of the data, in points", pd.DataFrame(rows), "robustness")
+    rows = []
+    for p, ids in an.applies(d).items():
+        part = d[d["case"].isin(ids)]
+        e = an.main_effects(part, limit, DRAWS, seed).set_index("property").loc[p]
+        rows.append(
+            {"property": p, "cases": len(ids), "points": e.points, "low": e.low, "high": e.high}
+        )
+    section(
+        "Effect of each property where it changes the text", pd.DataFrame(rows), "where_it_applies"
+    )
+
+    # --- what "readable" is made of
+    a = an.score_table(cases, (RAW, *ABLATION, by_name("readable")), log)
+    rows = [{"format": f, **an.metrics(g, limit), "accuracy without weekday errors":
+             an.metrics(g[g["type"] != "wrong_weekday"], limit)["accuracy"]} for f, g in a.groupby("format")]  # fmt: skip
+    ablation = pd.DataFrame(rows).sort_values("accuracy")
+    section("Parts of the readable property, each alone in raw JSON", ablation, "ablation")
+
+    # --- breakdowns
+    def wrong_by(column: str) -> pd.DataFrame:
+        formats = ("raw", "readable", BEST, name(FULL))
+        part = d[d["format"].isin(formats)]
+        part = part.assign(wrong=(part["score"] >= limit) != part["bad"])
+        t = part.pivot_table(index=column, columns="format", values="wrong", aggfunc="mean")[
+            list(formats)
+        ]
+        return t.assign(cases=d[d["format"] == "raw"].groupby(column).size()).reset_index()
+
+    by_type = wrong_by("type")
+    section(
+        "Error rate by type of hallucination",
+        by_type,
+        "by_type",
+        "For supported drafts, this is the false alarm rate.",
+    )
+    for column in ("subtype", "app", "action", "held_out", "edge", "wrapper"):
+        section(f"Error rate by {column.replace('_', ' ')}", wrong_by(column), f"by_{column}")
+
+    # --- other models and the baselines
+    rows, bells = [], []
+    for model in (primary, *study.decision.comparison_models):
+        s = an.score_table(cases, COMPARED, log_of(model))
+        r = an.wide(s, limit)
+        for f, g in s.groupby("format"):
+            _, _, p = an.mcnemar(r[f].to_numpy(), r["raw"].to_numpy())
+            rows.append({"model": model.split("/")[1], "format": f, **an.metrics(g, limit), "p against raw": p,
+                         "median_seconds": g["seconds"].median(), "usd_per_1000": 1000 * g["cost"].mean()})  # fmt: skip
+        by = {f: 100 * an.metrics(g, limit)["accuracy"] for f, g in s.groupby("format")}
+        bells.append((model.split("/")[1].rsplit("-", 1)[0], by["raw"], by["readable"]))
+    section("Decision models", pd.DataFrame(rows), "models")
+
+    small = subset(cases, JUDGE_PAIRS)
+    ids = {c["id"] for c in small}
+    judge = an.score_table(small, (RAW, by_name(BEST)), log_of(study.llm.judge_model))
+    rows = []
+    for who, table in (("LLM judge", judge), ("Jev", d[d["case"].isin(ids)])):
+        for f in ("raw", BEST):
+            g = table[table["format"] == f]
+            ci = an.intervals(g, limit, "pair", DRAWS, seed)["accuracy"]
+            rows.append({"who": who, "format": f, **an.metrics(g, limit), "accuracy 95%": f"{ci[0]:.3f}–{ci[1]:.3f}",
+                         "median_seconds": g["seconds"].median(), "usd_per_1000": 1000 * g["cost"].mean()})  # fmt: skip
+    section("LLM judge, on a subset", pd.DataFrame(rows), "judge",
+            f"{len(small)} cases: {JUDGE_PAIRS} pairs from each action. Judge: `{study.llm.judge_model}`.")  # fmt: skip
+
+    code = pd.DataFrame([{"case": c["id"], "type": (c["hallucination"] or {}).get("type", "supported"),
+                          "subtype": (c["hallucination"] or {}).get("subtype", ""),
+                          "bad": c["label"] == "hallucinated",
+                          "flag": bool(flags(c["draft"], c["args"], c["response"], moment(c)))} for c in cases])  # fmt: skip
+    in_time = code["type"].isin(["supported", "wrong_weekday", "out_of_range"]) | code[
+        "subtype"
+    ].isin(["date", "time_of_day", "time_zone", "exclusive_end"])
+    rows = []
+    for label, keep in (
+        ("all cases", in_time | True),
+        ("supported drafts and time errors", in_time),
+    ):
+        c = code[keep]
+        scores = {"code check": c["flag"].astype(float)}
+        for f in ("raw", BEST):
+            scores[f"Jev, {f}"] = c["case"].map(groups[f].set_index("case")["score"])
+        for who, s in scores.items():
+            m = an.metrics(pd.DataFrame({"bad": c["bad"], "score": s}), limit)
+            rows.append(
+                {
+                    "cases": label,
+                    "n": len(c),
+                    "who": who,
+                    **{k: m[k] for k in ("accuracy", "fpr", "fnr")},
+                }
+            )
+    section("Code check of dates and times", pd.DataFrame(rows), "code_check")
+
+    # --- thresholds
+    grid = np.round(np.arange(0.05, 1.0, 0.05), 2)
+    sweeps = pd.concat([an.sweep(g, grid).assign(format=f) for f, g in groups.items()])
+    sweeps.to_csv(out / "thresholds.csv", index=False)
+
+    # --- figures
+    fig, ax = axes(7, 3.2)
+    ax.grid(axis="x", color=GRID, linewidth=0.8)
+    ax.axvline(0, color=MUTED, linewidth=1)
+    for y, e in enumerate(effects.iloc[::-1].itertuples()):
+        ax.plot([e.low, e.high], [y, y], color=BLUE, linewidth=2)
+        ax.scatter(e.points, y, s=64, color=BLUE, edgecolor="white", linewidth=1.5, zorder=3)
+        ax.annotate(
+            f"{e.points:+.1f}",
+            (e.high, y),
+            (8, 0),
+            textcoords="offset points",
+            va="center",
+            fontsize=8,
+            color=INK,
+        )
+    ax.set_yticks(range(6), [LABELS[p] for p in reversed(PROPERTIES)], color=INK)
+    ax.margins(x=0.1)
+    finish(fig, ax, "Change in Jev's accuracy from each property", out / "fig1_main_effects.png",
+           "Percentage points, with 95% intervals (actions resampled)")  # fmt: skip
+
+    e = by_type.set_index("type")
+    bells_type = [
+        (LABELS[t], 100 * (1 - e.loc[t, "raw"]), 100 * (1 - e.loc[t, BEST])) for t in TYPES
+    ]
+    dumbbell(
+        bells_type,
+        "Raw JSON",
+        NICE[BEST],
+        "Hallucinations that Jev catches, by type",
+        out / "fig2_by_type.png",
+        "Percent caught",
+        3.6,
+    )
+    dumbbell(
+        bells,
+        "Raw JSON",
+        "Readable values only",
+        "Accuracy of four decision models",
+        out / "fig3_models.png",
+        "Percent correct",
+        2.8,
+    )
+
+    fig, ax = axes(7, 3.6)
+    ax.grid(axis="y", color=GRID, linewidth=0.8)
+    fine = np.round(np.arange(0.02, 1.0, 0.02), 2)
+    for f, color in (("raw", ORANGE), ("readable", AQUA), (BEST, BLUE)):
+        s = an.sweep(groups[f], fine)
+        ax.plot(s["threshold"], 100 * s["accuracy"], color=color, linewidth=2, label=NICE[f])
+    ax.axvline(limit, color=MUTED, linewidth=1.5, dashes=(4, 3))
+    ax.annotate(
+        "Threshold used: 0.5",
+        (limit, ax.get_ylim()[0]),
+        (5, 5),
+        textcoords="offset points",
+        fontsize=8,
+        color=MUTED,
+    )
+    ax.legend(
+        frameon=False,
+        fontsize=8,
+        labelcolor=INK,
+        loc="lower center",
+        bbox_to_anchor=(0.5, -0.38),
+        ncol=3,
+    )
+    finish(
+        fig,
+        ax,
+        "Accuracy at every threshold",
+        out / "fig4_thresholds.png",
+        "Threshold",
+        "Percent correct",
+    )
+
+    fig, ax = axes(7, 2.8)
+    names = {"raw": "Raw JSON", "money": "Money as £49.00", "local": "Times in local time",
+             "weekday": "Weekday added to dates", "readable": "All three (readable)"}  # fmt: skip
+    ablated = ablation.set_index("format")["accuracy"]
+    for y, f in enumerate(reversed(names)):
+        ax.barh(y, 100 * ablated[f], height=0.5, color=BLUE)
+        ax.annotate(
+            f"{100 * ablated[f]:.1f}",
+            (100 * ablated[f], y),
+            (5, 0),
+            textcoords="offset points",
+            va="center",
+            fontsize=8,
+            color=INK,
+        )
+    ax.set_yticks(range(len(names)), list(reversed(names.values())), color=INK)
+    ax.set_xlim(0, 105)
+    finish(fig, ax, "What makes values readable", out / "fig5_ablation.png", "Percent correct")
+
+    (out / "RESULTS.md").write_text("\n".join(text))
+    summary = {"split": split, "cases": len(cases), "best": BEST, "p_best_holm": adjusted[-1]}
+    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print(out / "RESULTS.md")
+
+
+if __name__ == "__main__":
+    main()

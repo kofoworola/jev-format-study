@@ -1,0 +1,6 @@
+{
+  "split": "development",
+  "cases": 520,
+  "best": "lines+readable+implied",
+  "p_best_holm": 9.855029817956772e-21
+}
