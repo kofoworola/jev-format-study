@@ -15,6 +15,9 @@ SPECS_FILE = ROOT / "config" / "specs.yaml"
 QUERIES_DIR = ROOT / "config" / "queries"
 SCHEMAS_DIR = ROOT / "schemas"
 FIXTURES_DIR = ROOT / "fixtures"
+DATA_DIR = ROOT / "data"
+RESULTS_DIR = ROOT / "results"
+CALLS_DIR = RESULTS_DIR / "calls"
 
 # A model ID pinned to a dated snapshot, such as typesafe/jev-1.16-20261216.
 Snapshot = Annotated[str, Field(pattern=r"^[a-z0-9-]+/[a-z0-9.-]+-20\d{6}$")]
@@ -49,7 +52,7 @@ class Llm(Strict):
 
 
 class Dataset(Strict):
-    target_cases: int = Field(gt=0, multiple_of=2)  # half supported, half hallucinated
+    pairs_per_action: int = Field(gt=0)
     development_share: Share
     annotation_share: Share
 

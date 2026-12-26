@@ -29,16 +29,18 @@ llm:
   judge_model: openai/gpt-6.2-sol-20261117
 
 dataset:
-  target_cases: 1800
+  # Supported and hallucinated drafts come in pairs that share a payload.
+  pairs_per_action: 26
   # Share of cases. Whole actions are assigned to a split, never single cases.
   development_share: 0.30
   annotation_share: 0.10
 
 runner:
   dry_run_cases: 5
-  concurrency: 8
-  requests_per_second: 10
+  concurrency: 32
+  requests_per_second: 40
   timeout_seconds: 60
   max_attempts: 4
-  # A live run stops before its logged cost passes this amount.
-  budget_usd: 5.00
+  # Live runs stop when the cost of all the calls logged in results/calls/
+  # reaches this amount.
+  budget_usd: 40.00

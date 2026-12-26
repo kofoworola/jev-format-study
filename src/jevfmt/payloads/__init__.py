@@ -46,11 +46,15 @@ def generate(
         result.facts = [
             Fact(
                 "status",
-                "unavailable",
-                "Whether we can look this up right now. The lookup failed, "
-                "so nothing about the customer's question is known",
+                "I couldn't look that up, because the system returned an error",
+                "A whole clause that says how the lookup went. It failed, so nothing about the "
+                "customer's question is known",
                 "implied",
-                wrong=["up to date and all in order", "confirmed"],
+                wrong=[
+                    "I looked that up, and everything is in order",
+                    "I checked, and it has all gone through",
+                    "I looked that up, and there's nothing on record",
+                ],
             )
         ]
     for fact in result.facts:
