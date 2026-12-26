@@ -1,7 +1,49 @@
-# The actions to mock. Filled in at the start of phase 1.
+# The mocked actions, and the published operation each one follows.
 #
-# Each entry:
-#   - action: APP_ACTION_NAME      uppercase, unique
-#     app: app_name                lowercase
-#     held_out: false              true puts the whole app in the test set only
-actions: []
+#   action       uppercase, unique
+#   app          lowercase
+#   held_out     true puts the whole app in the test set only
+#   spec         a key in specs.yaml
+#   operation    method and path, a Google method ID, or a file in queries/
+#   wrapped_in   set only where the spec's schema leaves out a wrapper that
+#                its own example shows
+actions:
+  # Time ranges and availability
+  - {action: GOOGLE_CALENDAR_QUERY_FREE_BUSY, app: google_calendar, spec: google_calendar, operation: calendar.freebusy.query}
+  - {action: GOOGLE_CALENDAR_LIST_EVENTS, app: google_calendar, spec: google_calendar, operation: calendar.events.list}
+  - {action: GOOGLE_CALENDAR_GET_EVENT, app: google_calendar, spec: google_calendar, operation: calendar.events.get}
+  - {action: CALENDLY_LIST_AVAILABLE_TIMES, app: calendly, spec: calendly, operation: get /event_type_available_times}
+  - {action: CALENDLY_LIST_BUSY_TIMES, app: calendly, spec: calendly, operation: get /user_busy_times}
+  - {action: CALENDLY_LIST_SCHEDULED_EVENTS, app: calendly, spec: calendly, operation: get /scheduled_events}
+  - {action: CALENDLY_LIST_AVAILABILITY_SCHEDULES, app: calendly, spec: calendly, operation: get /user_availability_schedules}
+  - {action: CALCOM_LIST_SLOTS, app: calcom, held_out: true, spec: calcom, operation: get /v2/slots, wrapped_in: data}
+  - {action: CALCOM_LIST_BOOKINGS, app: calcom, held_out: true, spec: calcom, operation: get /v2/bookings}
+  - {action: CALCOM_GET_BOOKING, app: calcom, held_out: true, spec: calcom, operation: "get /v2/bookings/{bookingUid}"}
+  # Money and billing status
+  - {action: STRIPE_LIST_INVOICES, app: stripe, spec: stripe, operation: get /v1/invoices}
+  - {action: STRIPE_LIST_SUBSCRIPTIONS, app: stripe, spec: stripe, operation: get /v1/subscriptions}
+  - {action: STRIPE_LIST_REFUNDS, app: stripe, spec: stripe, operation: get /v1/refunds}
+  - {action: STRIPE_GET_CHARGE, app: stripe, spec: stripe, operation: "get /v1/charges/{charge}"}
+  - {action: STRIPE_LIST_DISPUTES, app: stripe, spec: stripe, operation: get /v1/disputes}
+  - {action: SHOPIFY_GET_ORDER, app: shopify, spec: shopify, operation: shopify_get_order.graphql}
+  - {action: SHOPIFY_LIST_ORDERS, app: shopify, spec: shopify, operation: shopify_list_orders.graphql}
+  - {action: SHOPIFY_GET_PRODUCT, app: shopify, spec: shopify, operation: shopify_get_product.graphql}
+  - {action: SHOPIFY_LIST_DISCOUNTS, app: shopify, spec: shopify, operation: shopify_list_discounts.graphql}
+  - {action: PADDLE_LIST_TRANSACTIONS, app: paddle, held_out: true, spec: paddle, operation: get /transactions}
+  - {action: PADDLE_GET_SUBSCRIPTION, app: paddle, held_out: true, spec: paddle, operation: "get /subscriptions/{subscription_id}"}
+  - {action: PADDLE_LIST_ADJUSTMENTS, app: paddle, held_out: true, spec: paddle, operation: get /adjustments}
+  # Records and ticket status
+  - {action: HUBSPOT_GET_TICKET, app: hubspot, spec: hubspot_tickets, operation: "get /crm/v3/objects/tickets/{ticketId}"}
+  - {action: HUBSPOT_SEARCH_CONTACTS, app: hubspot, spec: hubspot_contacts, operation: post /crm/v3/objects/contacts/search}
+  - {action: HUBSPOT_SEARCH_DEALS, app: hubspot, spec: hubspot_deals, operation: post /crm/v3/objects/0-3/search}
+  - {action: ZENDESK_GET_TICKET, app: zendesk, spec: zendesk, operation: "get /api/v2/tickets/{ticket_id}"}
+  - {action: ZENDESK_LIST_TICKET_COMMENTS, app: zendesk, spec: zendesk, operation: "get /api/v2/tickets/{ticket_id}/comments"}
+  - {action: ZENDESK_GET_TICKET_METRICS, app: zendesk, spec: zendesk, operation: "get /api/v2/tickets/{ticket_id}/metrics"}
+  - {action: INTERCOM_GET_CONVERSATION, app: intercom, held_out: true, spec: intercom, operation: "get /conversations/{conversation_id}"}
+  - {action: INTERCOM_GET_TICKET, app: intercom, held_out: true, spec: intercom, operation: "get /tickets/{ticket_id}"}
+  - {action: INTERCOM_SEARCH_CONTACTS, app: intercom, held_out: true, spec: intercom, operation: post /contacts/search}
+  # Code and issue tracking
+  - {action: GITHUB_GET_ISSUE, app: github, spec: github, operation: "get /repos/{owner}/{repo}/issues/{issue_number}"}
+  - {action: GITHUB_GET_PULL_REQUEST, app: github, spec: github, operation: "get /repos/{owner}/{repo}/pulls/{pull_number}"}
+  - {action: GITHUB_LIST_WORKFLOW_RUNS, app: github, spec: github, operation: "get /repos/{owner}/{repo}/actions/runs"}
+  - {action: GITHUB_GET_LATEST_RELEASE, app: github, spec: github, operation: "get /repos/{owner}/{repo}/releases/latest"}

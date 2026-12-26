@@ -1,0 +1,78 @@
+{
+  "id": "SHOPIFY_LIST_DISCOUNTS/1",
+  "action": "SHOPIFY_LIST_DISCOUNTS",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "query": "title:Winter*"
+  },
+  "note": "The percentage is a fraction: 0.15 means 15%. One code hasn't started.",
+  "based_on": "published schema",
+  "response": {
+    "data": {
+      "codeDiscountNodes": {
+        "nodes": [
+          {
+            "id": "gid://shopify/DiscountCodeNode/1390277001",
+            "codeDiscount": {
+              "title": "Winter sale",
+              "status": "ACTIVE",
+              "startsAt": "2026-12-15T00:00:00Z",
+              "endsAt": "2027-01-03T23:59:59Z",
+              "usageLimit": 500,
+              "appliesOncePerCustomer": true,
+              "codes": {
+                "nodes": [
+                  {
+                    "code": "WINTER15"
+                  }
+                ]
+              },
+              "customerGets": {
+                "value": {
+                  "percentage": 0.15
+                }
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/DiscountCodeNode/1390277002",
+            "codeDiscount": {
+              "title": "Winter clearance",
+              "status": "SCHEDULED",
+              "startsAt": "2027-01-10T00:00:00Z",
+              "endsAt": null,
+              "usageLimit": null,
+              "appliesOncePerCustomer": false,
+              "codes": {
+                "nodes": [
+                  {
+                    "code": "CLEAR10"
+                  }
+                ]
+              },
+              "customerGets": {
+                "value": {
+                  "amount": {
+                    "amount": "10.0",
+                    "currencyCode": "GBP"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "extensions": {
+      "cost": {
+        "requestedQueryCost": 16,
+        "actualQueryCost": 7,
+        "throttleStatus": {
+          "maximumAvailable": 2000,
+          "currentlyAvailable": 1993,
+          "restoreRate": 100
+        }
+      }
+    }
+  }
+}

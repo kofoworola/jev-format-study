@@ -1,0 +1,51 @@
+{
+  "id": "GOOGLE_CALENDAR_GET_EVENT/2",
+  "action": "GOOGLE_CALENDAR_GET_EVENT",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "calendarId": "team@harbourpine.example",
+    "eventId": "7k4492q0v5h2m8t1c4n6r9b3"
+  },
+  "note": "Tentative, declined by the guest, and crosses midnight.",
+  "based_on": "published schema",
+  "response": {
+    "kind": "calendar#event",
+    "etag": "\"3544922084000\"",
+    "id": "7k4492q0v5h2m8t1c4n6r9b3",
+    "status": "tentative",
+    "htmlLink": "https://www.google.com/calendar/event?eid=N2t4492cTB2NWgybTh0MWM",
+    "created": "2026-12-01T10:12:44.000Z",
+    "updated": "2026-12-14T16:40:01.042Z",
+    "summary": "Data migration: Fennick Logistics",
+    "creator": {
+      "email": "team@harbourpine.example",
+      "self": true
+    },
+    "organizer": {
+      "email": "team@harbourpine.example",
+      "self": true
+    },
+    "start": {
+      "dateTime": "2026-12-20T22:00:00Z",
+      "timeZone": "Europe/London"
+    },
+    "end": {
+      "dateTime": "2026-12-21T02:30:00Z",
+      "timeZone": "Europe/London"
+    },
+    "iCalUID": "7k4492q0v5h2m8t1c4n6r9b3@google.com",
+    "sequence": 1,
+    "reminders": {
+      "useDefault": true
+    },
+    "eventType": "default",
+    "attendees": [
+      {
+        "email": "tomas.eriksen@fennick.example",
+        "displayName": "Tomas Eriksen",
+        "responseStatus": "declined",
+        "comment": "On leave that week"
+      }
+    ]
+  }
+}

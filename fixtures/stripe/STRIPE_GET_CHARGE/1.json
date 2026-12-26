@@ -1,0 +1,124 @@
+{
+  "id": "STRIPE_GET_CHARGE/1",
+  "action": "STRIPE_GET_CHARGE",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "charge": "ch_3Sd8GkKx9ZpLm2Vw1rBzNq3C"
+  },
+  "note": "A declined card payment.",
+  "based_on": "published example and schema",
+  "response": {
+    "amount": 12900,
+    "amount_captured": 0,
+    "amount_refunded": 0,
+    "application": null,
+    "application_fee": null,
+    "application_fee_amount": null,
+    "balance_transaction": null,
+    "billing_details": {
+      "address": {
+        "city": "Leeds",
+        "country": "GB",
+        "line1": "4 Mill Row",
+        "line2": null,
+        "postal_code": "LS1 4AB",
+        "state": null
+      },
+      "email": "tomas.eriksen@fennick.example",
+      "name": "Tomas Eriksen",
+      "phone": null,
+      "tax_id": null
+    },
+    "calculated_statement_descriptor": "HARBOUR PINE",
+    "captured": false,
+    "created": 1797623065,
+    "currency": "gbp",
+    "customer": "cus_Rk2mV8wLq4TzNe",
+    "description": "Order 10482",
+    "disputed": false,
+    "failure_balance_transaction": null,
+    "failure_code": "card_declined",
+    "failure_message": "Your card has insufficient funds.",
+    "fraud_details": {},
+    "id": "ch_3Sd8GkKx9ZpLm2Vw1rBzNq3C",
+    "livemode": true,
+    "metadata": {},
+    "object": "charge",
+    "on_behalf_of": null,
+    "outcome": {
+      "advice_code": "try_again_later",
+      "network_advice_code": null,
+      "network_decline_code": "51",
+      "network_status": "declined_by_network",
+      "reason": "insufficient_funds",
+      "seller_message": "The bank returned the decline code `insufficient_funds`.",
+      "type": "issuer_declined",
+      "risk_level": "normal"
+    },
+    "paid": false,
+    "payment_intent": "pi_3Sd8GkKx9ZpLm2Vw1xUaRf7E",
+    "payment_method": "pm_1QbT3nKx9ZpLm2VwKq5tRs8B",
+    "payment_method_details": {
+      "card": {
+        "amount_authorized": null,
+        "brand": "visa",
+        "checks": {
+          "address_line1_check": null,
+          "address_postal_code_check": null,
+          "cvc_check": "pass"
+        },
+        "country": "GB",
+        "exp_month": 4,
+        "exp_year": 2028,
+        "extended_authorization": {
+          "status": "disabled"
+        },
+        "fingerprint": "Xt5EXs2vNq8LbWpR",
+        "funding": "debit",
+        "incremental_authorization": {
+          "status": "unavailable"
+        },
+        "installments": null,
+        "last4": "3184",
+        "mandate": null,
+        "multicapture": {
+          "status": "unavailable"
+        },
+        "network": "visa",
+        "network_token": {
+          "used": false
+        },
+        "overcapture": {
+          "maximum_amount_capturable": 12900,
+          "status": "unavailable"
+        },
+        "three_d_secure": null,
+        "wallet": null,
+        "authorization_code": null,
+        "regulated_status": null,
+        "network_transaction_id": null,
+        "transaction_link_id": null,
+        "electronic_commerce_indicator": null
+      },
+      "type": "card"
+    },
+    "receipt_email": null,
+    "receipt_number": null,
+    "receipt_url": null,
+    "refunded": false,
+    "refunds": {
+      "data": [],
+      "has_more": false,
+      "object": "list",
+      "url": "/v1/charges/ch_3Sd8GkKx9ZpLm2Vw1rBzNq3C/refunds"
+    },
+    "review": null,
+    "shipping": null,
+    "source_transfer": null,
+    "statement_descriptor": null,
+    "statement_descriptor_suffix": null,
+    "status": "failed",
+    "transfer_data": null,
+    "transfer_group": null
+  }
+}

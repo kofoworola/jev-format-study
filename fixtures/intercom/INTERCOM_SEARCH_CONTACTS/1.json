@@ -1,0 +1,64 @@
+{
+  "id": "INTERCOM_SEARCH_CONTACTS/1",
+  "action": "INTERCOM_SEARCH_CONTACTS",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "query": {
+      "field": "email",
+      "operator": "=",
+      "value": "noor.haddad@brightwell.example"
+    }
+  },
+  "note": "",
+  "based_on": "published schema",
+  "response": {
+    "type": "list",
+    "data": [
+      {
+        "type": "contact",
+        "id": "6762f1261bb69f9f2193bba7",
+        "workspace_id": "hp48120",
+        "external_id": "bw-70",
+        "role": "user",
+        "email": "noor.haddad@brightwell.example",
+        "phone": null,
+        "name": "Noor Haddad",
+        "avatar": null,
+        "owner_id": null,
+        "has_hard_bounced": false,
+        "marked_email_as_spam": false,
+        "unsubscribed_from_emails": true,
+        "created_at": 1740913204,
+        "updated_at": 1797607915,
+        "signed_up_at": 1740913470,
+        "last_seen_at": 1797607940,
+        "last_replied_at": 1797607915,
+        "last_contacted_at": 1797501761,
+        "last_email_opened_at": null,
+        "last_email_clicked_at": null,
+        "language_override": null,
+        "browser": "chrome",
+        "browser_version": "142.0.0.0",
+        "browser_language": "en",
+        "os": "OS X 10.15.7",
+        "location": {
+          "type": "location",
+          "country": "United Kingdom",
+          "region": "England",
+          "city": "Leeds"
+        },
+        "custom_attributes": {
+          "plan": "Growth",
+          "seats": 12
+        }
+      }
+    ],
+    "total_count": 1,
+    "pages": {
+      "type": "pages",
+      "page": 1,
+      "per_page": 50,
+      "total_pages": 1
+    }
+  }
+}

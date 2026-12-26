@@ -1,0 +1,30 @@
+{
+  "id": "HUBSPOT_GET_TICKET/1",
+  "action": "HUBSPOT_GET_TICKET",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "ticketId": "18820446113",
+    "properties": "subject,content,hs_pipeline_stage,hs_ticket_priority,createdate"
+  },
+  "note": "The stage is only a number. In the default pipeline, 3 means waiting on us.",
+  "based_on": "published schema",
+  "response": {
+    "id": "18820446113",
+    "properties": {
+      "hs_object_id": "18820446113",
+      "hs_lastmodifieddate": "2026-12-18T14:02:11.870Z",
+      "createdate": "2026-12-16T09:12:00.331Z",
+      "subject": "Export to CSV drops the last column",
+      "content": "Since Monday, the CSV export leaves out the VAT column.",
+      "hs_pipeline": "0",
+      "hs_pipeline_stage": "3",
+      "hs_ticket_priority": "HIGH",
+      "hs_ticket_category": "PRODUCT_ISSUE",
+      "hubspot_owner_id": "551237"
+    },
+    "createdAt": "2026-12-16T09:12:00.331Z",
+    "updatedAt": "2026-12-18T14:02:11.870Z",
+    "archived": false,
+    "url": "https://app.hubspot.com/contacts/48120077/record/0-5/18820446113"
+  }
+}

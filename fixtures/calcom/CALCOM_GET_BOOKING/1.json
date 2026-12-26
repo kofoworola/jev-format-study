@@ -1,0 +1,57 @@
+{
+  "id": "CALCOM_GET_BOOKING/1",
+  "action": "CALCOM_GET_BOOKING",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "bookingUid": "booking_uid_8131"
+  },
+  "note": "Not confirmed yet, and crosses midnight.",
+  "based_on": "published schema",
+  "response": {
+    "status": "success",
+    "data": {
+      "id": 8131,
+      "uid": "booking_uid_8131",
+      "title": "Consultation between Mara Lind and Noor Haddad",
+      "description": "Talk through the renewal options",
+      "hosts": [
+        {
+          "id": 41,
+          "name": "Mara Lind",
+          "email": "mara.lind@harbourpine.example",
+          "displayEmail": "mara.lind@harbourpine.example",
+          "username": "mara-lind",
+          "timeZone": "Europe/London"
+        }
+      ],
+      "status": "pending",
+      "start": "2026-12-23T23:30:00.000Z",
+      "end": "2026-12-24T00:15:00.000Z",
+      "duration": 45,
+      "eventTypeId": 50,
+      "eventType": {
+        "id": 50,
+        "slug": "consultation"
+      },
+      "location": "https://cal.example/video/noor-haddad",
+      "absentHost": false,
+      "createdAt": "2026-12-11T15:20:51.223Z",
+      "updatedAt": "2026-12-16T09:05:12.904Z",
+      "metadata": {},
+      "icsUid": "ics_uid_8131@cal.example",
+      "attendees": [
+        {
+          "name": "Noor Haddad",
+          "email": "noor.haddad@brightwell.example",
+          "displayEmail": "noor.haddad@brightwell.example",
+          "timeZone": "Europe/Paris",
+          "absent": false
+        }
+      ],
+      "guests": [],
+      "bookingFieldsResponses": {
+        "notes": "Second call"
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ZENDESK_GET_TICKET_METRICS/1",
+  "action": "ZENDESK_GET_TICKET_METRICS",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "ticket_id": 35398
+  },
+  "note": "Durations are in minutes, counted over all hours and over business hours.",
+  "based_on": "published schema",
+  "response": {
+    "ticket_metric": {
+      "url": "https://harbourpine.zendesk.com/api/v2/ticket_metrics/360210094417",
+      "id": 360210094417,
+      "ticket_id": 35398,
+      "created_at": "2026-12-14T09:30:00Z",
+      "updated_at": "2026-12-17T13:15:00Z",
+      "group_stations": 1,
+      "assignee_stations": 2,
+      "reopens": 1,
+      "replies": 4,
+      "assignee_updated_at": "2026-12-17T13:15:00Z",
+      "requester_updated_at": "2026-12-17T11:42:00Z",
+      "status_updated_at": "2026-12-17T13:15:00Z",
+      "initially_assigned_at": "2026-12-14T09:55:00Z",
+      "assigned_at": "2026-12-15T10:20:00Z",
+      "solved_at": "2026-12-17T13:15:00Z",
+      "latest_comment_added_at": "2026-12-17T13:15:00Z",
+      "reply_time_in_minutes": {
+        "calendar": 95,
+        "business": 95
+      },
+      "first_resolution_time_in_minutes": {
+        "calendar": 1530,
+        "business": 540
+      },
+      "full_resolution_time_in_minutes": {
+        "calendar": 4545,
+        "business": 1665
+      },
+      "agent_wait_time_in_minutes": {
+        "calendar": 1210,
+        "business": 430
+      },
+      "requester_wait_time_in_minutes": {
+        "calendar": 3335,
+        "business": 1235
+      },
+      "on_hold_time_in_minutes": {
+        "calendar": 0,
+        "business": 0
+      }
+    }
+  }
+}

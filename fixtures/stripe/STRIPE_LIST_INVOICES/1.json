@@ -1,0 +1,348 @@
+{
+  "id": "STRIPE_LIST_INVOICES/1",
+  "action": "STRIPE_LIST_INVOICES",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "customer": "cus_Rk2mV8wLq4TzNe",
+    "limit": 2
+  },
+  "note": "One open and one paid. Amounts are in pence and dates are Unix times.",
+  "based_on": "published example and schema",
+  "response": {
+    "object": "list",
+    "data": [
+      {
+        "account_country": "GB",
+        "account_name": "Harbour & Pine",
+        "account_tax_ids": null,
+        "amount_due": 7450,
+        "amount_paid": 0,
+        "amount_paid_off_stripe": 0,
+        "amount_remaining": 7450,
+        "amount_shipping": 0,
+        "application": null,
+        "attempt_count": 0,
+        "attempted": false,
+        "auto_advance": false,
+        "automatic_tax": {
+          "enabled": false,
+          "liability": {
+            "type": "account"
+          },
+          "status": null,
+          "disabled_reason": null,
+          "provider": null
+        },
+        "billing_reason": "subscription_cycle",
+        "collection_method": "send_invoice",
+        "created": 1796464931,
+        "currency": "gbp",
+        "custom_fields": null,
+        "customer": "cus_Rk2mV8wLq4TzNe",
+        "customer_address": {
+          "city": "Leeds",
+          "country": "GB",
+          "line1": "4 Mill Row",
+          "line2": null,
+          "postal_code": "LS1 4AB",
+          "state": null
+        },
+        "customer_email": "accounts@marlowefoods.example",
+        "customer_name": "Marlowe Foods",
+        "customer_phone": null,
+        "customer_shipping": null,
+        "customer_tax_exempt": "none",
+        "customer_tax_ids": [],
+        "default_payment_method": null,
+        "default_source": null,
+        "default_tax_rates": [],
+        "description": null,
+        "discounts": [],
+        "due_date": 1799056931,
+        "effective_at": 1796464931,
+        "ending_balance": 0,
+        "footer": null,
+        "from_invoice": null,
+        "hosted_invoice_url": "https://invoice.stripe.com/i/acct_1QbSx/1ScW7dKx9ZpLm2VwTn6yBv1M?s=ap",
+        "id": "in_1ScW7dKx9ZpLm2VwTn6yBv1M",
+        "invoice_pdf": "https://pay.stripe.com/invoice/acct_1QbSx/1ScW7dKx9ZpLm2VwTn6yBv1M/pdf?s=ap",
+        "issuer": {
+          "type": "self"
+        },
+        "last_finalization_error": null,
+        "latest_revision": null,
+        "lines": {
+          "data": [
+            {
+              "id": "il_1ScW7dKx9ZpLm2VwTn6yBv1M",
+              "object": "line_item",
+              "amount": 7450,
+              "currency": "gbp",
+              "description": "1 × Growth plan (at £74.50 / month)",
+              "discount_amounts": [],
+              "discountable": true,
+              "discounts": [],
+              "invoice": "in_1ScW7dKx9ZpLm2VwTn6yBv1M",
+              "livemode": true,
+              "metadata": {},
+              "parent": {
+                "invoice_item_details": null,
+                "subscription_item_details": {
+                  "invoice_item": null,
+                  "proration": false,
+                  "proration_details": null,
+                  "subscription": "sub_1QbT5cKx9ZpLm2Vw8uRfGh3K",
+                  "subscription_item": "si_RkPwNn4sLd7vXy"
+                },
+                "type": "subscription_item_details"
+              },
+              "period": {
+                "start": 1796464800,
+                "end": 1799143200
+              },
+              "pretax_credit_amounts": [],
+              "pricing": {
+                "type": "price_details",
+                "price_details": {
+                  "price": "price_1QbT4rKx9ZpLm2VwYc7sHd0J",
+                  "product": "prod_RkPv31xQm8ZtUa"
+                },
+                "unit_amount_decimal": "7450"
+              },
+              "quantity": 1,
+              "quantity_decimal": "1",
+              "subscription": "sub_1QbT5cKx9ZpLm2Vw8uRfGh3K",
+              "subtotal": 7450,
+              "taxes": []
+            }
+          ],
+          "has_more": false,
+          "object": "list",
+          "url": "/v1/invoices/in_1ScW7dKx9ZpLm2VwTn6yBv1M/lines"
+        },
+        "livemode": true,
+        "metadata": {},
+        "next_payment_attempt": null,
+        "number": "HP-2041-0007",
+        "object": "invoice",
+        "on_behalf_of": null,
+        "payment_settings": {
+          "default_mandate": null,
+          "payment_method_options": null,
+          "payment_method_types": null
+        },
+        "period_end": 1799143200,
+        "period_start": 1796464800,
+        "post_payment_credit_notes_amount": 0,
+        "pre_payment_credit_notes_amount": 0,
+        "receipt_number": null,
+        "rendering": {
+          "amount_tax_display": null,
+          "pdf": {
+            "page_size": null
+          },
+          "template": null,
+          "template_version": null
+        },
+        "shipping_cost": null,
+        "shipping_details": null,
+        "starting_balance": 0,
+        "statement_descriptor": null,
+        "status": "open",
+        "status_transitions": {
+          "finalized_at": 1796464931,
+          "marked_uncollectible_at": null,
+          "paid_at": null,
+          "voided_at": null
+        },
+        "subtotal": 7450,
+        "subtotal_excluding_tax": 7450,
+        "test_clock": null,
+        "total": 7450,
+        "total_discount_amounts": [],
+        "total_excluding_tax": 7450,
+        "webhooks_delivered_at": 1796464931,
+        "automatically_finalizes_at": null,
+        "total_pretax_credit_amounts": null,
+        "total_taxes": null,
+        "amount_overpaid": 0,
+        "parent": {
+          "quote_details": null,
+          "subscription_details": {
+            "metadata": {},
+            "subscription": "sub_1QbT5cKx9ZpLm2Vw8uRfGh3K"
+          },
+          "type": "subscription_details"
+        },
+        "customer_account": null
+      },
+      {
+        "account_country": "GB",
+        "account_name": "Harbour & Pine",
+        "account_tax_ids": null,
+        "amount_due": 7450,
+        "amount_paid": 7450,
+        "amount_paid_off_stripe": 0,
+        "amount_remaining": 0,
+        "amount_shipping": 0,
+        "application": null,
+        "attempt_count": 1,
+        "attempted": true,
+        "auto_advance": false,
+        "automatic_tax": {
+          "enabled": false,
+          "liability": {
+            "type": "account"
+          },
+          "status": null,
+          "disabled_reason": null,
+          "provider": null
+        },
+        "billing_reason": "subscription_cycle",
+        "collection_method": "send_invoice",
+        "created": 1793872908,
+        "currency": "gbp",
+        "custom_fields": null,
+        "customer": "cus_Rk2mV8wLq4TzNe",
+        "customer_address": {
+          "city": "Leeds",
+          "country": "GB",
+          "line1": "4 Mill Row",
+          "line2": null,
+          "postal_code": "LS1 4AB",
+          "state": null
+        },
+        "customer_email": "accounts@marlowefoods.example",
+        "customer_name": "Marlowe Foods",
+        "customer_phone": null,
+        "customer_shipping": null,
+        "customer_tax_exempt": "none",
+        "customer_tax_ids": [],
+        "default_payment_method": null,
+        "default_source": null,
+        "default_tax_rates": [],
+        "description": null,
+        "discounts": [],
+        "due_date": 1796464908,
+        "effective_at": 1793872908,
+        "ending_balance": 0,
+        "footer": null,
+        "from_invoice": null,
+        "hosted_invoice_url": "https://invoice.stripe.com/i/acct_1QbSx/1SRcQ2Kx9ZpLm2VwHs3eWk7D?s=ap",
+        "id": "in_1SRcQ2Kx9ZpLm2VwHs3eWk7D",
+        "invoice_pdf": "https://pay.stripe.com/invoice/acct_1QbSx/1SRcQ2Kx9ZpLm2VwHs3eWk7D/pdf?s=ap",
+        "issuer": {
+          "type": "self"
+        },
+        "last_finalization_error": null,
+        "latest_revision": null,
+        "lines": {
+          "data": [
+            {
+              "id": "il_1SRcQ2Kx9ZpLm2VwHs3eWk7D",
+              "object": "line_item",
+              "amount": 7450,
+              "currency": "gbp",
+              "description": "1 × Growth plan (at £74.50 / month)",
+              "discount_amounts": [],
+              "discountable": true,
+              "discounts": [],
+              "invoice": "in_1SRcQ2Kx9ZpLm2VwHs3eWk7D",
+              "livemode": true,
+              "metadata": {},
+              "parent": {
+                "invoice_item_details": null,
+                "subscription_item_details": {
+                  "invoice_item": null,
+                  "proration": false,
+                  "proration_details": null,
+                  "subscription": "sub_1QbT5cKx9ZpLm2Vw8uRfGh3K",
+                  "subscription_item": "si_RkPwNn4sLd7vXy"
+                },
+                "type": "subscription_item_details"
+              },
+              "period": {
+                "start": 1793872800,
+                "end": 1796464800
+              },
+              "pretax_credit_amounts": [],
+              "pricing": {
+                "type": "price_details",
+                "price_details": {
+                  "price": "price_1QbT4rKx9ZpLm2VwYc7sHd0J",
+                  "product": "prod_RkPv31xQm8ZtUa"
+                },
+                "unit_amount_decimal": "7450"
+              },
+              "quantity": 1,
+              "quantity_decimal": "1",
+              "subscription": "sub_1QbT5cKx9ZpLm2Vw8uRfGh3K",
+              "subtotal": 7450,
+              "taxes": []
+            }
+          ],
+          "has_more": false,
+          "object": "list",
+          "url": "/v1/invoices/in_1SRcQ2Kx9ZpLm2VwHs3eWk7D/lines"
+        },
+        "livemode": true,
+        "metadata": {},
+        "next_payment_attempt": null,
+        "number": "HP-2041-0006",
+        "object": "invoice",
+        "on_behalf_of": null,
+        "payment_settings": {
+          "default_mandate": null,
+          "payment_method_options": null,
+          "payment_method_types": null
+        },
+        "period_end": 1796464800,
+        "period_start": 1793872800,
+        "post_payment_credit_notes_amount": 0,
+        "pre_payment_credit_notes_amount": 0,
+        "receipt_number": null,
+        "rendering": {
+          "amount_tax_display": null,
+          "pdf": {
+            "page_size": null
+          },
+          "template": null,
+          "template_version": null
+        },
+        "shipping_cost": null,
+        "shipping_details": null,
+        "starting_balance": 0,
+        "statement_descriptor": null,
+        "status": "paid",
+        "status_transitions": {
+          "finalized_at": 1793872908,
+          "marked_uncollectible_at": null,
+          "paid_at": 1795098710,
+          "voided_at": null
+        },
+        "subtotal": 7450,
+        "subtotal_excluding_tax": 7450,
+        "test_clock": null,
+        "total": 7450,
+        "total_discount_amounts": [],
+        "total_excluding_tax": 7450,
+        "webhooks_delivered_at": 1793872908,
+        "automatically_finalizes_at": null,
+        "total_pretax_credit_amounts": null,
+        "total_taxes": null,
+        "amount_overpaid": 0,
+        "parent": {
+          "quote_details": null,
+          "subscription_details": {
+            "metadata": {},
+            "subscription": "sub_1QbT5cKx9ZpLm2Vw8uRfGh3K"
+          },
+          "type": "subscription_details"
+        },
+        "customer_account": null
+      }
+    ],
+    "has_more": false,
+    "url": "/v1/invoices"
+  }
+}

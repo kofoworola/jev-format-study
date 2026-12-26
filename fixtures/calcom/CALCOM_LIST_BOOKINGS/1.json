@@ -1,0 +1,117 @@
+{
+  "id": "CALCOM_LIST_BOOKINGS/1",
+  "action": "CALCOM_LIST_BOOKINGS",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "attendeeEmail": "noor.haddad@brightwell.example",
+    "take": 10
+  },
+  "note": "An accepted booking and the cancelled one it replaced.",
+  "based_on": "published schema",
+  "response": {
+    "status": "success",
+    "data": [
+      {
+        "id": 8123,
+        "uid": "booking_uid_8123",
+        "title": "Consultation between Mara Lind and Noor Haddad",
+        "description": "Talk through the renewal options",
+        "hosts": [
+          {
+            "id": 41,
+            "name": "Mara Lind",
+            "email": "mara.lind@harbourpine.example",
+            "displayEmail": "mara.lind@harbourpine.example",
+            "username": "mara-lind",
+            "timeZone": "Europe/London"
+          }
+        ],
+        "status": "accepted",
+        "start": "2026-12-22T10:00:00.000Z",
+        "end": "2026-12-22T10:45:00.000Z",
+        "duration": 45,
+        "eventTypeId": 50,
+        "eventType": {
+          "id": 50,
+          "slug": "consultation"
+        },
+        "location": "https://cal.example/video/noor-haddad",
+        "absentHost": false,
+        "createdAt": "2026-12-11T15:20:51.223Z",
+        "updatedAt": "2026-12-16T09:05:12.904Z",
+        "metadata": {},
+        "icsUid": "ics_uid_8123@cal.example",
+        "attendees": [
+          {
+            "name": "Noor Haddad",
+            "email": "noor.haddad@brightwell.example",
+            "displayEmail": "noor.haddad@brightwell.example",
+            "timeZone": "Europe/Paris",
+            "absent": false
+          }
+        ],
+        "guests": [],
+        "bookingFieldsResponses": {
+          "notes": "Second call"
+        }
+      },
+      {
+        "id": 8090,
+        "uid": "booking_uid_8090",
+        "title": "Consultation between Mara Lind and Noor Haddad",
+        "description": "Talk through the renewal options",
+        "hosts": [
+          {
+            "id": 41,
+            "name": "Mara Lind",
+            "email": "mara.lind@harbourpine.example",
+            "displayEmail": "mara.lind@harbourpine.example",
+            "username": "mara-lind",
+            "timeZone": "Europe/London"
+          }
+        ],
+        "status": "cancelled",
+        "start": "2026-12-17T16:00:00.000Z",
+        "end": "2026-12-17T16:45:00.000Z",
+        "duration": 45,
+        "eventTypeId": 50,
+        "eventType": {
+          "id": 50,
+          "slug": "consultation"
+        },
+        "location": "https://cal.example/video/noor-haddad",
+        "absentHost": false,
+        "createdAt": "2026-12-11T15:20:51.223Z",
+        "updatedAt": "2026-12-16T09:05:12.904Z",
+        "metadata": {},
+        "icsUid": "ics_uid_8090@cal.example",
+        "attendees": [
+          {
+            "name": "Noor Haddad",
+            "email": "noor.haddad@brightwell.example",
+            "displayEmail": "noor.haddad@brightwell.example",
+            "timeZone": "Europe/Paris",
+            "absent": false
+          }
+        ],
+        "guests": [],
+        "bookingFieldsResponses": {
+          "notes": "Second call"
+        },
+        "cancellationReason": "Rescheduled by the guest",
+        "cancelledByEmail": "noor.haddad@brightwell.example",
+        "rescheduledToUid": "booking_uid_8123"
+      }
+    ],
+    "pagination": {
+      "returnedItems": 2,
+      "totalItems": 2,
+      "itemsPerPage": 10,
+      "remainingItems": 0,
+      "currentPage": 1,
+      "totalPages": 1,
+      "hasNextPage": false,
+      "hasPreviousPage": false
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "SHOPIFY_GET_ORDER/2",
+  "action": "SHOPIFY_GET_ORDER",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "id": "gid://shopify/Order/6120990031957"
+  },
+  "note": "Cancelled because it was out of stock, and refunded in full.",
+  "based_on": "published schema",
+  "response": {
+    "data": {
+      "order": {
+        "id": "gid://shopify/Order/6120990031957",
+        "name": "#10497",
+        "createdAt": "2026-12-17T23:41:05Z",
+        "processedAt": "2026-12-17T23:41:03Z",
+        "cancelledAt": "2026-12-18T10:20:44Z",
+        "cancelReason": "INVENTORY",
+        "displayFinancialStatus": "REFUNDED",
+        "displayFulfillmentStatus": "UNFULFILLED",
+        "currentTotalPriceSet": {
+          "shopMoney": {
+            "amount": "0.0",
+            "currencyCode": "GBP"
+          }
+        },
+        "totalRefundedSet": {
+          "shopMoney": {
+            "amount": "135.0",
+            "currencyCode": "GBP"
+          }
+        },
+        "lineItems": {
+          "nodes": [
+            {
+              "title": "Stoneware dinner set",
+              "quantity": 1,
+              "sku": "HP-SDS-12",
+              "originalUnitPriceSet": {
+                "shopMoney": {
+                  "amount": "135.0",
+                  "currencyCode": "GBP"
+                }
+              }
+            }
+          ]
+        },
+        "fulfillments": []
+      }
+    },
+    "extensions": {
+      "cost": {
+        "requestedQueryCost": 28,
+        "actualQueryCost": 9,
+        "throttleStatus": {
+          "maximumAvailable": 2000,
+          "currentlyAvailable": 1991,
+          "restoreRate": 100
+        }
+      }
+    }
+  }
+}

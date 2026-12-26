@@ -1,0 +1,19 @@
+query ListDiscounts($query: String!) {
+  codeDiscountNodes(first: 10, query: $query) {
+    nodes {
+      id
+      codeDiscount {
+        ... on DiscountCodeBasic {
+          title
+          status
+          startsAt
+          endsAt
+          usageLimit
+          appliesOncePerCustomer
+          codes(first: 5) { nodes { code } }
+          customerGets { value { ... on DiscountPercentage { percentage } ... on DiscountAmount { amount { amount currencyCode } } } }
+        }
+      }
+    }
+  }
+}

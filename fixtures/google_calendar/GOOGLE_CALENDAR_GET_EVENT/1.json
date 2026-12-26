@@ -1,0 +1,73 @@
+{
+  "id": "GOOGLE_CALENDAR_GET_EVENT/1",
+  "action": "GOOGLE_CALENDAR_GET_EVENT",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "calendarId": "team@harbourpine.example",
+    "eventId": "7k4471q0v5h2m8t1c4n6r9b3"
+  },
+  "note": "",
+  "based_on": "published schema",
+  "response": {
+    "kind": "calendar#event",
+    "etag": "\"3544712084000\"",
+    "id": "7k4471q0v5h2m8t1c4n6r9b3",
+    "status": "confirmed",
+    "htmlLink": "https://www.google.com/calendar/event?eid=N2t4471cTB2NWgybTh0MWM",
+    "created": "2026-12-01T10:12:44.000Z",
+    "updated": "2026-12-14T16:40:01.042Z",
+    "summary": "Onboarding call: Priya Raman (Tidewell)",
+    "creator": {
+      "email": "team@harbourpine.example",
+      "self": true
+    },
+    "organizer": {
+      "email": "team@harbourpine.example",
+      "self": true
+    },
+    "start": {
+      "dateTime": "2026-12-21T15:00:00Z",
+      "timeZone": "Europe/London"
+    },
+    "end": {
+      "dateTime": "2026-12-21T15:30:00Z",
+      "timeZone": "Europe/London"
+    },
+    "iCalUID": "7k4471q0v5h2m8t1c4n6r9b3@google.com",
+    "sequence": 1,
+    "reminders": {
+      "useDefault": true
+    },
+    "eventType": "default",
+    "attendees": [
+      {
+        "email": "priya.raman@tidewell.example",
+        "responseStatus": "accepted"
+      },
+      {
+        "email": "team@harbourpine.example",
+        "organizer": true,
+        "self": true,
+        "responseStatus": "accepted"
+      }
+    ],
+    "hangoutLink": "https://meet.google.com/hvq-sdtk-pwe",
+    "conferenceData": {
+      "entryPoints": [
+        {
+          "entryPointType": "video",
+          "uri": "https://meet.google.com/hvq-sdtk-pwe",
+          "label": "meet.google.com/hvq-sdtk-pwe"
+        }
+      ],
+      "conferenceSolution": {
+        "key": {
+          "type": "hangoutsMeet"
+        },
+        "name": "Google Meet",
+        "iconUri": "https://fonts.gstatic.com/s/i/productlogos/meet_2020q4/v6/icon.png"
+      },
+      "conferenceId": "hvq-sdtk-pwe"
+    }
+  }
+}

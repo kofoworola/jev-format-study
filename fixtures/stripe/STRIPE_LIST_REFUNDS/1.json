@@ -1,0 +1,67 @@
+{
+  "id": "STRIPE_LIST_REFUNDS/1",
+  "action": "STRIPE_LIST_REFUNDS",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "payment_intent": "pi_3Sb1WtKx9ZpLm2Vw0hYtLc2F"
+  },
+  "note": "Two partial refunds with different statuses.",
+  "based_on": "published example and schema",
+  "response": {
+    "object": "list",
+    "data": [
+      {
+        "amount": 2350,
+        "balance_transaction": "txn_3Sb1WtKx9ZpLm2Vw0fEiZk4G",
+        "charge": "ch_3Sb1WtKx9ZpLm2Vw0pQeXj6R",
+        "created": 1797420360,
+        "currency": "gbp",
+        "destination_details": {
+          "card": {
+            "type": "refund"
+          },
+          "type": "card"
+        },
+        "id": "re_3Sb1WtKx9ZpLm2Vw0aUoDn9S",
+        "metadata": {},
+        "object": "refund",
+        "payment_intent": "pi_3Sb1WtKx9ZpLm2Vw0hYtLc2F",
+        "reason": "requested_by_customer",
+        "receipt_number": null,
+        "source_transfer_reversal": null,
+        "status": "pending",
+        "transfer_reversal": null,
+        "customer": null,
+        "customer_account": null,
+        "payment_method": null
+      },
+      {
+        "amount": 600,
+        "balance_transaction": "txn_3Sb1WtKx9ZpLm2Vw0nJgPy8H",
+        "charge": "ch_3Sb1WtKx9ZpLm2Vw0pQeXj6R",
+        "created": 1796721000,
+        "currency": "gbp",
+        "destination_details": {
+          "card": {
+            "type": "refund"
+          },
+          "type": "card"
+        },
+        "id": "re_3Sb1WtKx9ZpLm2Vw0bMwCv5T",
+        "metadata": {},
+        "object": "refund",
+        "payment_intent": "pi_3Sb1WtKx9ZpLm2Vw0hYtLc2F",
+        "reason": "duplicate",
+        "receipt_number": null,
+        "source_transfer_reversal": null,
+        "status": "succeeded",
+        "transfer_reversal": null,
+        "customer": null,
+        "customer_account": null,
+        "payment_method": null
+      }
+    ],
+    "has_more": false,
+    "url": "/v1/refunds"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "HUBSPOT_SEARCH_DEALS/1",
+  "action": "HUBSPOT_SEARCH_DEALS",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "query": "Brightwell",
+    "sorts": [
+      "-closedate"
+    ],
+    "limit": 10
+  },
+  "note": "Amounts are in pounds, not pence.",
+  "based_on": "published schema",
+  "response": {
+    "total": 2,
+    "results": [
+      {
+        "id": "27719004418",
+        "properties": {
+          "hs_object_id": "27719004418",
+          "hs_lastmodifieddate": "2026-12-17T12:08:51.219Z",
+          "createdate": "2026-11-20T10:31:22.480Z",
+          "dealname": "Brightwell renewal 2027",
+          "amount": "18400",
+          "closedate": "2027-01-15T17:00:00Z",
+          "dealstage": "contractsent",
+          "pipeline": "default",
+          "deal_currency_code": "GBP"
+        },
+        "createdAt": "2026-11-20T10:31:22.480Z",
+        "updatedAt": "2026-12-17T12:08:51.219Z",
+        "archived": false,
+        "url": "https://app.hubspot.com/contacts/48120077/record/0-3/27719004418"
+      },
+      {
+        "id": "24380115906",
+        "properties": {
+          "hs_object_id": "24380115906",
+          "hs_lastmodifieddate": "2026-09-30T15:22:09.640Z",
+          "createdate": "2026-09-02T08:14:55.107Z",
+          "dealname": "Brightwell extra seats",
+          "amount": "2150.50",
+          "closedate": "2026-09-30T15:22:08.014Z",
+          "dealstage": "closedwon",
+          "pipeline": "default",
+          "deal_currency_code": "GBP"
+        },
+        "createdAt": "2026-09-02T08:14:55.107Z",
+        "updatedAt": "2026-09-30T15:22:09.640Z",
+        "archived": false,
+        "url": "https://app.hubspot.com/contacts/48120077/record/0-3/24380115906"
+      }
+    ]
+  }
+}

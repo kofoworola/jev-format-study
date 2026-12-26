@@ -1,0 +1,95 @@
+{
+  "id": "ZENDESK_LIST_TICKET_COMMENTS/1",
+  "action": "ZENDESK_LIST_TICKET_COMMENTS",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "ticket_id": 35436
+  },
+  "note": "The second comment is an internal note.",
+  "based_on": "published schema",
+  "response": {
+    "comments": [
+      {
+        "id": 1274450091,
+        "type": "Comment",
+        "author_id": 20978392114,
+        "body": "Two of our customers got the same invoice twice on 14 December.",
+        "html_body": "<div class=\"zd-comment\" dir=\"auto\"><p dir=\"auto\">Two of our customers got the same invoice twice on 14 December.</p></div>",
+        "plain_body": "Two of our customers got the same invoice twice on 14 December.",
+        "public": true,
+        "attachments": [],
+        "audit_id": 1274450050,
+        "via": {
+          "channel": "web",
+          "source": {
+            "from": {},
+            "to": {},
+            "rel": null
+          }
+        },
+        "created_at": "2026-12-15T08:21:47Z",
+        "metadata": {
+          "system": {
+            "client": "Mozilla/5.0"
+          },
+          "custom": {}
+        }
+      },
+      {
+        "id": 1274452230,
+        "type": "Comment",
+        "author_id": 23532300871,
+        "body": "Looks like the retry job ran twice. Don't promise a date yet.",
+        "html_body": "<div class=\"zd-comment\" dir=\"auto\"><p dir=\"auto\">Looks like the retry job ran twice. Don't promise a date yet.</p></div>",
+        "plain_body": "Looks like the retry job ran twice. Don't promise a date yet.",
+        "public": false,
+        "attachments": [],
+        "audit_id": 1274452189,
+        "via": {
+          "channel": "web",
+          "source": {
+            "from": {},
+            "to": {},
+            "rel": null
+          }
+        },
+        "created_at": "2026-12-16T10:02:19Z",
+        "metadata": {
+          "system": {
+            "client": "Mozilla/5.0"
+          },
+          "custom": {}
+        }
+      },
+      {
+        "id": 1274459917,
+        "type": "Comment",
+        "author_id": 23532300871,
+        "body": "We found the cause and a fix is being tested. Can you send us the two invoice numbers?",
+        "html_body": "<div class=\"zd-comment\" dir=\"auto\"><p dir=\"auto\">We found the cause and a fix is being tested. Can you send us the two invoice numbers?</p></div>",
+        "plain_body": "We found the cause and a fix is being tested. Can you send us the two invoice numbers?",
+        "public": true,
+        "attachments": [],
+        "audit_id": 1274459876,
+        "via": {
+          "channel": "web",
+          "source": {
+            "from": {},
+            "to": {},
+            "rel": null
+          }
+        },
+        "created_at": "2026-12-18T16:09:30Z",
+        "metadata": {
+          "system": {
+            "client": "Mozilla/5.0"
+          },
+          "custom": {}
+        }
+      }
+    ],
+    "next_page": null,
+    "previous_page": null,
+    "count": 3
+  }
+}

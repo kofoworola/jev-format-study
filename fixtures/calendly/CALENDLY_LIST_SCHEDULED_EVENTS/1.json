@@ -1,0 +1,93 @@
+{
+  "id": "CALENDLY_LIST_SCHEDULED_EVENTS/1",
+  "action": "CALENDLY_LIST_SCHEDULED_EVENTS",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "user": "https://api.calendly.com/users/GBGBDCAADAEDCRZ2",
+    "invitee_email": "priya.raman@tidewell.example"
+  },
+  "note": "One active event and one cancelled by the invitee.",
+  "based_on": "published schema",
+  "response": {
+    "collection": [
+      {
+        "uri": "https://api.calendly.com/scheduled_events/A02712870498",
+        "name": "Intro call",
+        "meeting_notes_plain": null,
+        "status": "active",
+        "start_time": "2026-12-21T10:00:00.000000Z",
+        "end_time": "2026-12-21T10:30:00.000000Z",
+        "event_type": "https://api.calendly.com/event_types/HBQXDCAADAEDC4T2",
+        "location": {
+          "type": "google_conference",
+          "status": "pushed",
+          "join_url": "https://calendly.com/events/A02712870498/google_meet"
+        },
+        "invitees_counter": {
+          "total": 1,
+          "active": 1,
+          "limit": 1
+        },
+        "created_at": "2026-12-10T12:03:41.512004Z",
+        "updated_at": "2026-12-15T08:30:02.118330Z",
+        "event_memberships": [
+          {
+            "user": "https://api.calendly.com/users/GBGBDCAADAEDCRZ2",
+            "user_email": "mara.lind@harbourpine.example",
+            "user_name": "Mara Lind"
+          }
+        ],
+        "event_guests": [],
+        "calendar_event": {
+          "kind": "google",
+          "external_id": "a027128704988qk2"
+        }
+      },
+      {
+        "uri": "https://api.calendly.com/scheduled_events/B77120934411",
+        "name": "Product demo",
+        "meeting_notes_plain": null,
+        "status": "canceled",
+        "start_time": "2026-12-18T14:00:00.000000Z",
+        "end_time": "2026-12-18T14:45:00.000000Z",
+        "event_type": "https://api.calendly.com/event_types/HBQXDCAADAEDC4T2",
+        "location": {
+          "type": "physical",
+          "location": "12 Quay Street, Bristol"
+        },
+        "invitees_counter": {
+          "total": 1,
+          "active": 0,
+          "limit": 1
+        },
+        "created_at": "2026-12-10T12:03:41.512004Z",
+        "updated_at": "2026-12-15T08:30:02.118330Z",
+        "event_memberships": [
+          {
+            "user": "https://api.calendly.com/users/GBGBDCAADAEDCRZ2",
+            "user_email": "mara.lind@harbourpine.example",
+            "user_name": "Mara Lind"
+          }
+        ],
+        "event_guests": [],
+        "calendar_event": {
+          "kind": "google",
+          "external_id": "b771209344118qk2"
+        },
+        "cancellation": {
+          "canceled_by": "Priya Raman",
+          "reason": "Clashes with another meeting",
+          "canceler_type": "invitee",
+          "created_at": "2026-12-15T08:30:02.000000Z"
+        }
+      }
+    ],
+    "pagination": {
+      "count": 2,
+      "next_page": null,
+      "previous_page": null,
+      "next_page_token": null,
+      "previous_page_token": null
+    }
+  }
+}

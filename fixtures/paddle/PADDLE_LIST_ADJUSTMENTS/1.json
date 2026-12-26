@@ -1,0 +1,62 @@
+{
+  "id": "PADDLE_LIST_ADJUSTMENTS/1",
+  "action": "PADDLE_LIST_ADJUSTMENTS",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "transaction_id": "txn_01kc0f6h3dj9s2k7p5g8a1e4ub"
+  },
+  "note": "A partial refund that is waiting for approval.",
+  "based_on": "published example and schema",
+  "response": {
+    "data": [
+      {
+        "id": "adj_01kcagf2s84dr6reszzg29zbvc",
+        "action": "refund",
+        "type": "partial",
+        "transaction_id": "txn_01kc0f6h3dj9s2k7p5g8a1e4ub",
+        "subscription_id": "sub_01kc8y5ehszzq0yv20ttx3166y",
+        "customer_id": "ctm_01hrffh7gvp29kc7xahm8wddwa",
+        "reason": "Seat removed mid-month",
+        "currency_code": "EUR",
+        "status": "pending_approval",
+        "items": [
+          {
+            "id": "adjitm_01kcagf2s84dr6reszzg2gx70g",
+            "item_id": "txnitm_01kc0f6h3dj9s2k7p5g8a1e4ub",
+            "type": "partial",
+            "amount": "1470",
+            "proration": null,
+            "totals": {
+              "subtotal": "1225",
+              "tax": "245",
+              "total": "1470"
+            }
+          }
+        ],
+        "totals": {
+          "subtotal": "1225",
+          "tax": "245",
+          "total": "1470",
+          "fee": "62",
+          "earnings": "1163",
+          "currency_code": "EUR",
+          "retained_fee": "50"
+        },
+        "payout_totals": null,
+        "created_at": "2026-12-16T13:05:44.239695Z",
+        "updated_at": "2026-12-16T13:05:44.239695Z",
+        "credit_applied_to_balance": null,
+        "tax_rates_used": []
+      }
+    ],
+    "meta": {
+      "request_id": "8a1d2c55-1b8e-4a43-8f0e-6d1f3b7c9e20",
+      "pagination": {
+        "per_page": 10,
+        "next": "https://api.paddle.com/adjustments?after=adj_01kcagf2s84dr6reszzg29zbvc",
+        "has_more": false,
+        "estimated_total": 1
+      }
+    }
+  }
+}

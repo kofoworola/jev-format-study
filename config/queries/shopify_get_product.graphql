@@ -1,0 +1,9 @@
+query GetProduct($id: ID!) {
+  product(id: $id) {
+    id
+    title
+    status
+    totalInventory
+    variants(first: 20) { nodes { id title sku price compareAtPrice availableForSale inventoryQuantity } }
+  }
+}

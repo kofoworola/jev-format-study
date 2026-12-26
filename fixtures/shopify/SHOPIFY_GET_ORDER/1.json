@@ -1,0 +1,99 @@
+{
+  "id": "SHOPIFY_GET_ORDER/1",
+  "action": "SHOPIFY_GET_ORDER",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "id": "gid://shopify/Order/6120983348501"
+  },
+  "note": "Partly shipped and partly refunded.",
+  "based_on": "published schema",
+  "response": {
+    "data": {
+      "order": {
+        "id": "gid://shopify/Order/6120983348501",
+        "name": "#10482",
+        "createdAt": "2026-12-14T20:16:38Z",
+        "processedAt": "2026-12-14T20:16:36Z",
+        "cancelledAt": null,
+        "cancelReason": null,
+        "displayFinancialStatus": "PARTIALLY_REFUNDED",
+        "displayFulfillmentStatus": "PARTIALLY_FULFILLED",
+        "currentTotalPriceSet": {
+          "shopMoney": {
+            "amount": "86.5",
+            "currencyCode": "GBP"
+          }
+        },
+        "totalRefundedSet": {
+          "shopMoney": {
+            "amount": "18.0",
+            "currencyCode": "GBP"
+          }
+        },
+        "lineItems": {
+          "nodes": [
+            {
+              "title": "Oak serving board",
+              "quantity": 1,
+              "sku": "HP-OSB-30",
+              "originalUnitPriceSet": {
+                "shopMoney": {
+                  "amount": "42.5",
+                  "currencyCode": "GBP"
+                }
+              }
+            },
+            {
+              "title": "Linen napkins, set of 4",
+              "quantity": 2,
+              "sku": "HP-LNP-04",
+              "originalUnitPriceSet": {
+                "shopMoney": {
+                  "amount": "22.0",
+                  "currencyCode": "GBP"
+                }
+              }
+            },
+            {
+              "title": "Beeswax candle",
+              "quantity": 1,
+              "sku": "HP-BWC-01",
+              "originalUnitPriceSet": {
+                "shopMoney": {
+                  "amount": "18.0",
+                  "currencyCode": "GBP"
+                }
+              }
+            }
+          ]
+        },
+        "fulfillments": [
+          {
+            "status": "SUCCESS",
+            "displayStatus": "IN_TRANSIT",
+            "createdAt": "2026-12-16T08:52:10Z",
+            "estimatedDeliveryAt": "2026-12-21T18:00:00Z",
+            "trackingInfo": [
+              {
+                "company": "Royal Mail",
+                "number": "RM482913377GB",
+                "url": "https://www.royalmail.com/track-your-item#/RM482913377GB"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "extensions": {
+      "cost": {
+        "requestedQueryCost": 28,
+        "actualQueryCost": 14,
+        "throttleStatus": {
+          "maximumAvailable": 2000,
+          "currentlyAvailable": 1986,
+          "restoreRate": 100
+        }
+      }
+    }
+  }
+}

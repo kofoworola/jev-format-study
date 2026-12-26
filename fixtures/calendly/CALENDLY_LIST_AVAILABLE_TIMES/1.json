@@ -1,0 +1,46 @@
+{
+  "id": "CALENDLY_LIST_AVAILABLE_TIMES/1",
+  "action": "CALENDLY_LIST_AVAILABLE_TIMES",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "event_type": "https://api.calendly.com/event_types/HBQXDCAADAEDC4T2",
+    "start_time": "2026-12-21T00:00:00Z",
+    "end_time": "2026-12-24T00:00:00Z"
+  },
+  "note": "",
+  "based_on": "published schema",
+  "response": {
+    "collection": [
+      {
+        "status": "available",
+        "invitees_remaining": 1,
+        "start_time": "2026-12-21T09:00:00Z",
+        "scheduling_url": "https://calendly.com/harbour-pine/intro-call/2026-12-21T09:00:00Z?month=2026-12&date=2026-12-21"
+      },
+      {
+        "status": "available",
+        "invitees_remaining": 1,
+        "start_time": "2026-12-21T09:30:00Z",
+        "scheduling_url": "https://calendly.com/harbour-pine/intro-call/2026-12-21T09:30:00Z?month=2026-12&date=2026-12-21"
+      },
+      {
+        "status": "available",
+        "invitees_remaining": 1,
+        "start_time": "2026-12-21T13:00:00Z",
+        "scheduling_url": "https://calendly.com/harbour-pine/intro-call/2026-12-21T13:00:00Z?month=2026-12&date=2026-12-21"
+      },
+      {
+        "status": "available",
+        "invitees_remaining": 1,
+        "start_time": "2026-12-22T10:00:00Z",
+        "scheduling_url": "https://calendly.com/harbour-pine/intro-call/2026-12-22T10:00:00Z?month=2026-12&date=2026-12-22"
+      },
+      {
+        "status": "available",
+        "invitees_remaining": 1,
+        "start_time": "2026-12-23T16:30:00Z",
+        "scheduling_url": "https://calendly.com/harbour-pine/intro-call/2026-12-23T16:30:00Z?month=2026-12&date=2026-12-23"
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "SHOPIFY_GET_PRODUCT/1",
+  "action": "SHOPIFY_GET_PRODUCT",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "id": "gid://shopify/Product/8871220314"
+  },
+  "note": "One size is out of stock and one is reduced.",
+  "based_on": "published schema",
+  "response": {
+    "data": {
+      "product": {
+        "id": "gid://shopify/Product/8871220314",
+        "title": "Wool throw",
+        "status": "ACTIVE",
+        "totalInventory": 17,
+        "variants": {
+          "nodes": [
+            {
+              "id": "gid://shopify/ProductVariant/44120981",
+              "title": "Small",
+              "sku": "HP-WTH-S",
+              "price": "38.00",
+              "compareAtPrice": null,
+              "availableForSale": true,
+              "inventoryQuantity": 14
+            },
+            {
+              "id": "gid://shopify/ProductVariant/44120982",
+              "title": "Medium",
+              "sku": "HP-WTH-M",
+              "price": "38.00",
+              "compareAtPrice": "45.00",
+              "availableForSale": true,
+              "inventoryQuantity": 3
+            },
+            {
+              "id": "gid://shopify/ProductVariant/44120983",
+              "title": "Large",
+              "sku": "HP-WTH-L",
+              "price": "42.00",
+              "compareAtPrice": null,
+              "availableForSale": false,
+              "inventoryQuantity": 0
+            }
+          ]
+        }
+      }
+    },
+    "extensions": {
+      "cost": {
+        "requestedQueryCost": 12,
+        "actualQueryCost": 5,
+        "throttleStatus": {
+          "maximumAvailable": 2000,
+          "currentlyAvailable": 1995,
+          "restoreRate": 100
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+# The published API specs that the schemas in schemas/ are extracted from.
+# The SHA-256 is of the parsed content with its keys sorted, and identifies the
+# copy that was used where a provider has no versioned address.
+google_calendar:
+  url: https://www.googleapis.com/discovery/v1/apis/calendar/v3/rest
+  format: google_discovery
+  version: v3, revision 20261216
+  license: not stated
+  sha256: b7f2b8bef8f83f29ba75318a275ebe6765ee96cf004da0bdd7813b7a6955d5dc
+calendly:
+  url: https://developer.calendly.com/openapi/calendly-api.json
+  format: openapi
+  version: "2.0.0"
+  license: not stated
+  sha256: 5323ff7e4216714f3da34b17125e6959f70d30e10636d445a8d7b5cdc03c4cf6
+calcom:
+  url: https://raw.githubusercontent.com/calcom/cal.diy/f54cedca20f59de526c432f06d26e26ecd71b9ee/docs/api-reference/v2/openapi.json
+  format: openapi
+  version: v2
+  license: MIT
+  sha256: c7de18abaca2f10573781933e41bae5403376a1a1efcdce3eb070cf0803f53b6
+stripe:
+  url: https://raw.githubusercontent.com/stripe/openapi/2b75040c793dde22a3382eed6054a4bdbcf6e028/openapi/spec3.json
+  format: openapi
+  version: 2026-09-30.endive
+  license: MIT
+  sha256: 08c6c6fe221c5e8445e7516ab0ce21d900cbb0645a5f7c2ed71802e11a048ed8
+shopify:
+  url: https://shopify.dev/admin-graphql-direct-proxy/2026-10
+  format: graphql
+  version: 2026-10
+  license: not stated
+  sha256: 1ed697a3f6d4e657fac445d9ee562a495191f2b356a574363417c848662c5aae
+paddle:
+  url: https://raw.githubusercontent.com/PaddleHQ/paddle-openapi/c8207382fa0fa660620a02a23a6a2806ae8894fb/v1/openapi.yaml
+  format: openapi
+  version: v1
+  license: Apache-2.0
+  sha256: 6851d73f216636583441aa350a7a884ad6c9ef7c658e9cca45b22bbdb5f956fe
+hubspot_tickets:
+  url: https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/93455bc0131abe179e1c28d58963567406887e6e/PublicApiSpecs/CRM/Tickets/Rollouts/424/v3/tickets.json
+  format: openapi
+  version: v3
+  license: not stated
+  sha256: 6c7722cead686117a66a85b256b8c3aa327c3ec4580d1208e3f71462eb3aee6c
+hubspot_contacts:
+  url: https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/93455bc0131abe179e1c28d58963567406887e6e/PublicApiSpecs/CRM/Contacts/Rollouts/424/v3/contacts.json
+  format: openapi
+  version: v3
+  license: not stated
+  sha256: 541eb5c6d0d43497138cff22ceb7e30c331cd1d9fa3c00a0f82296b142f73bde
+hubspot_deals:
+  url: https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/93455bc0131abe179e1c28d58963567406887e6e/PublicApiSpecs/CRM/Deals/Rollouts/424/v3/deals.json
+  format: openapi
+  version: v3
+  license: not stated
+  sha256: a35b4aa35ee91a1ff50ebba93cba52ebf2fab0fa44c7340e678508012a949a67
+zendesk:
+  url: https://developer.zendesk.com/zendesk/oas.yaml
+  format: openapi
+  version: "2.0.0"
+  license: not stated
+  sha256: 3147603114a5426e3de9fa0307e8f5166cbbe80f4961ffb74bef3bc0d51a5d68
+intercom:
+  url: https://raw.githubusercontent.com/intercom/Intercom-OpenAPI/5b910908fe227659f32c6c986b3944c04043e3a8/descriptions/2.15/api.intercom.io.yaml
+  format: openapi
+  version: "2.15"
+  license: MIT
+  sha256: 3acbe1eae3b7f685fe5e5c5852901b0e9f77d8d64969efa6a11addce07ee7743
+github:
+  url: https://raw.githubusercontent.com/github/rest-api-description/969698b2f8d0d511d3ed208a3868d0772d4f5df6/descriptions/api.github.com/api.github.com.json
+  format: openapi
+  version: 1.1.4
+  license: MIT
+  sha256: 08276c77b3107e41e4aec0b775652fecd337a5aa1e78a62646f3f7a7358dc835
+# Example responses only; no schema is extracted from this one.
+stripe_examples:
+  url: https://raw.githubusercontent.com/stripe/openapi/2b75040c793dde22a3382eed6054a4bdbcf6e028/openapi/fixtures3.json
+  format: openapi
+  version: 2026-09-30.endive
+  license: MIT
+  sha256: c78415b56018855da49cde7bab5e59634f6d37cb6de1d46c925afe811464bf8b

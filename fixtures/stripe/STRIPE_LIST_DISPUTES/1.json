@@ -1,0 +1,79 @@
+{
+  "id": "STRIPE_LIST_DISPUTES/1",
+  "action": "STRIPE_LIST_DISPUTES",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "charge": "ch_3SYv2mKx9ZpLm2Vw0kTnEa5U"
+  },
+  "note": "Evidence is due before the end of the month.",
+  "based_on": "published example and schema",
+  "response": {
+    "object": "list",
+    "data": [
+      {
+        "amount": 8800,
+        "balance_transactions": [],
+        "charge": "ch_3SYv2mKx9ZpLm2Vw0kTnEa5U",
+        "created": 1796973300,
+        "currency": "gbp",
+        "evidence": {
+          "access_activity_log": null,
+          "billing_address": null,
+          "cancellation_policy": null,
+          "cancellation_policy_disclosure": null,
+          "cancellation_rebuttal": null,
+          "customer_communication": null,
+          "customer_email_address": null,
+          "customer_name": null,
+          "customer_purchase_ip": null,
+          "customer_signature": null,
+          "duplicate_charge_documentation": null,
+          "duplicate_charge_explanation": null,
+          "duplicate_charge_id": null,
+          "product_description": null,
+          "receipt": null,
+          "refund_policy": null,
+          "refund_policy_disclosure": null,
+          "refund_refusal_explanation": null,
+          "service_date": null,
+          "service_documentation": null,
+          "shipping_address": null,
+          "shipping_carrier": null,
+          "shipping_date": null,
+          "shipping_documentation": null,
+          "shipping_tracking_number": null,
+          "uncategorized_file": null,
+          "uncategorized_text": null,
+          "enhanced_evidence": {}
+        },
+        "evidence_details": {
+          "due_by": 1798502399,
+          "has_evidence": false,
+          "past_due": false,
+          "submission_count": 0,
+          "enhanced_eligibility": {}
+        },
+        "id": "du_1SbQeDKx9ZpLm2VwJ4gHs7Pz",
+        "is_charge_refundable": false,
+        "livemode": true,
+        "metadata": {},
+        "object": "dispute",
+        "payment_intent": "pi_3SYv2mKx9ZpLm2Vw0sVdQo1L",
+        "payment_method_details": {
+          "card": {
+            "brand": "visa",
+            "case_type": "chargeback",
+            "network_reason_code": "13.1",
+            "network": "visa"
+          },
+          "type": "card"
+        },
+        "reason": "product_not_received",
+        "status": "needs_response",
+        "enhanced_eligibility_types": []
+      }
+    ],
+    "has_more": false,
+    "url": "/v1/disputes"
+  }
+}

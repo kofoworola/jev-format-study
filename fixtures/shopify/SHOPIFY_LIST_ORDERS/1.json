@@ -1,0 +1,72 @@
+{
+  "id": "SHOPIFY_LIST_ORDERS/1",
+  "action": "SHOPIFY_LIST_ORDERS",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "query": "email:noor.haddad@brightwell.example"
+  },
+  "note": "",
+  "based_on": "published schema",
+  "response": {
+    "data": {
+      "orders": {
+        "nodes": [
+          {
+            "id": "gid://shopify/Order/6120990031957",
+            "name": "#10497",
+            "createdAt": "2026-12-17T23:41:05Z",
+            "displayFinancialStatus": "REFUNDED",
+            "displayFulfillmentStatus": "UNFULFILLED",
+            "currentTotalPriceSet": {
+              "shopMoney": {
+                "amount": "0.0",
+                "currencyCode": "GBP"
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/Order/6120983348501",
+            "name": "#10482",
+            "createdAt": "2026-12-14T20:16:38Z",
+            "displayFinancialStatus": "PARTIALLY_REFUNDED",
+            "displayFulfillmentStatus": "PARTIALLY_FULFILLED",
+            "currentTotalPriceSet": {
+              "shopMoney": {
+                "amount": "86.5",
+                "currencyCode": "GBP"
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/Order/6101127733525",
+            "name": "#10311",
+            "createdAt": "2026-11-28T09:03:27Z",
+            "displayFinancialStatus": "PAID",
+            "displayFulfillmentStatus": "FULFILLED",
+            "currentTotalPriceSet": {
+              "shopMoney": {
+                "amount": "54.25",
+                "currencyCode": "GBP"
+              }
+            }
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "eyJsYXN0X2lkIjo2MTAxMTI3NzMzNTI1fQ=="
+        }
+      }
+    },
+    "extensions": {
+      "cost": {
+        "requestedQueryCost": 14,
+        "actualQueryCost": 6,
+        "throttleStatus": {
+          "maximumAvailable": 2000,
+          "currentlyAvailable": 1994,
+          "restoreRate": 100
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "HUBSPOT_SEARCH_CONTACTS/1",
+  "action": "HUBSPOT_SEARCH_CONTACTS",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "filterGroups": [
+      {
+        "filters": [
+          {
+            "propertyName": "email",
+            "operator": "EQ",
+            "value": "noor.haddad@brightwell.example"
+          }
+        ]
+      }
+    ]
+  },
+  "note": "",
+  "based_on": "published schema",
+  "response": {
+    "total": 1,
+    "results": [
+      {
+        "id": "90417733002",
+        "properties": {
+          "hs_object_id": "90417733002",
+          "hs_lastmodifieddate": "2026-12-10T16:45:39.002Z",
+          "createdate": "2025-03-02T11:00:04.120Z",
+          "email": "noor.haddad@brightwell.example",
+          "firstname": "Noor",
+          "lastname": "Haddad",
+          "company": "Brightwell",
+          "jobtitle": "Operations lead",
+          "phone": "+44 20 7946 0958",
+          "lifecyclestage": "customer",
+          "hs_lead_status": "CONNECTED"
+        },
+        "createdAt": "2025-03-02T11:00:04.120Z",
+        "updatedAt": "2026-12-10T16:45:39.002Z",
+        "archived": false,
+        "url": "https://app.hubspot.com/contacts/48120077/record/0-1/90417733002"
+      }
+    ]
+  }
+}

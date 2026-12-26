@@ -1,0 +1,141 @@
+{
+  "id": "INTERCOM_GET_CONVERSATION/1",
+  "action": "INTERCOM_GET_CONVERSATION",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "conversation_id": "215470018803"
+  },
+  "note": "Snoozed until Monday. The day is the customer's request, not a booking.",
+  "based_on": "published example and schema",
+  "response": {
+    "type": "conversation",
+    "id": "215470018803",
+    "created_at": 1797498860,
+    "updated_at": 1797608409,
+    "waiting_since": null,
+    "snoozed_until": 1797843600,
+    "source": {
+      "type": "conversation",
+      "id": "403918334",
+      "delivered_as": "customer_initiated",
+      "subject": "",
+      "body": "<p>Can we move our workspace to the EU region?</p>",
+      "author": {
+        "type": "user",
+        "id": "6762f1261bb69f9f2193bba7",
+        "name": "Noor Haddad",
+        "email": "noor.haddad@brightwell.example"
+      },
+      "attachments": [],
+      "url": null,
+      "redacted": false
+    },
+    "contacts": {
+      "type": "contact.list",
+      "contacts": [
+        {
+          "type": "contact",
+          "id": "6762f1261bb69f9f2193bba7",
+          "external_id": "bw-70"
+        }
+      ]
+    },
+    "first_contact_reply": {
+      "created_at": 1797498860,
+      "type": "conversation",
+      "url": null
+    },
+    "admin_assignee_id": 991267645,
+    "team_assignee_id": 5017691,
+    "open": true,
+    "state": "snoozed",
+    "read": true,
+    "tags": {
+      "type": "tag.list",
+      "tags": []
+    },
+    "priority": "not_priority",
+    "sla_applied": null,
+    "statistics": null,
+    "conversation_rating": null,
+    "teammates": null,
+    "title": "Move to the EU region",
+    "custom_attributes": {},
+    "linked_objects": {
+      "type": "list",
+      "data": [],
+      "total_count": 0,
+      "has_more": false
+    },
+    "ai_agent_participated": false,
+    "conversation_parts": {
+      "type": "conversation_part.list",
+      "conversation_parts": [
+        {
+          "type": "conversation_part",
+          "id": "27100441",
+          "part_type": "comment",
+          "body": "<p>Yes. The move takes about two hours, and you can't sign in while it runs. Which day suits you?</p>",
+          "created_at": 1797501761,
+          "updated_at": 1797501761,
+          "notified_at": 1797501761,
+          "author": {
+            "type": "admin",
+            "id": "991267645",
+            "name": "Mara Lind",
+            "email": "mara.lind@harbourpine.example"
+          },
+          "attachments": [],
+          "external_id": null,
+          "redacted": false,
+          "state": "open",
+          "tags": [],
+          "app_package_code": null
+        },
+        {
+          "type": "conversation_part",
+          "id": "27100442",
+          "part_type": "comment",
+          "body": "<p>Tuesday 22 December after 18:00 would be best.</p>",
+          "created_at": 1797607915,
+          "updated_at": 1797607915,
+          "notified_at": 1797607915,
+          "author": {
+            "type": "user",
+            "id": "6762f1261bb69f9f2193bba7",
+            "name": "Noor Haddad",
+            "email": "noor.haddad@brightwell.example"
+          },
+          "attachments": [],
+          "external_id": null,
+          "redacted": false,
+          "state": "open",
+          "tags": [],
+          "app_package_code": null
+        },
+        {
+          "type": "conversation_part",
+          "id": "27100443",
+          "part_type": "snoozed",
+          "body": null,
+          "created_at": 1797608409,
+          "updated_at": 1797608409,
+          "notified_at": 1797608409,
+          "author": {
+            "type": "admin",
+            "id": "991267645",
+            "name": "Mara Lind",
+            "email": "mara.lind@harbourpine.example"
+          },
+          "attachments": [],
+          "external_id": null,
+          "redacted": false,
+          "state": "snoozed",
+          "tags": [],
+          "app_package_code": null
+        }
+      ],
+      "total_count": 3
+    }
+  }
+}

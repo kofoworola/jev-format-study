@@ -1,0 +1,159 @@
+{
+  "id": "GOOGLE_CALENDAR_LIST_EVENTS/1",
+  "action": "GOOGLE_CALENDAR_LIST_EVENTS",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "calendarId": "team@harbourpine.example",
+    "timeMin": "2026-12-19T00:00:00Z",
+    "timeMax": "2027-01-02T00:00:00Z",
+    "singleEvents": true,
+    "orderBy": "startTime"
+  },
+  "note": "A timed event, one stored in New York time, and an all-day event. Google's end date is the day after the last day.",
+  "based_on": "published schema",
+  "response": {
+    "kind": "calendar#events",
+    "etag": "\"p33g9n1v8k2obc0o\"",
+    "summary": "Harbour & Pine team",
+    "description": "",
+    "updated": "2026-12-18T17:22:10.551Z",
+    "timeZone": "Europe/London",
+    "accessRole": "owner",
+    "defaultReminders": [
+      {
+        "method": "popup",
+        "minutes": 10
+      }
+    ],
+    "nextSyncToken": "CKjX8M7p04oDEKjX8M7p04oDGAUg0uS5",
+    "items": [
+      {
+        "kind": "calendar#event",
+        "etag": "\"3544712084000\"",
+        "id": "7k4471q0v5h2m8t1c4n6r9b3",
+        "status": "confirmed",
+        "htmlLink": "https://www.google.com/calendar/event?eid=N2t4471cTB2NWgybTh0MWM",
+        "created": "2026-12-01T10:12:44.000Z",
+        "updated": "2026-12-14T16:40:01.042Z",
+        "summary": "Onboarding call: Priya Raman (Tidewell)",
+        "creator": {
+          "email": "team@harbourpine.example",
+          "self": true
+        },
+        "organizer": {
+          "email": "team@harbourpine.example",
+          "self": true
+        },
+        "start": {
+          "dateTime": "2026-12-21T15:00:00Z",
+          "timeZone": "Europe/London"
+        },
+        "end": {
+          "dateTime": "2026-12-21T15:30:00Z",
+          "timeZone": "Europe/London"
+        },
+        "iCalUID": "7k4471q0v5h2m8t1c4n6r9b3@google.com",
+        "sequence": 1,
+        "reminders": {
+          "useDefault": true
+        },
+        "eventType": "default",
+        "attendees": [
+          {
+            "email": "priya.raman@tidewell.example",
+            "responseStatus": "accepted"
+          },
+          {
+            "email": "team@harbourpine.example",
+            "organizer": true,
+            "self": true,
+            "responseStatus": "accepted"
+          }
+        ],
+        "hangoutLink": "https://meet.google.com/hvq-sdtk-pwe",
+        "conferenceData": {
+          "entryPoints": [
+            {
+              "entryPointType": "video",
+              "uri": "https://meet.google.com/hvq-sdtk-pwe",
+              "label": "meet.google.com/hvq-sdtk-pwe"
+            }
+          ],
+          "conferenceSolution": {
+            "key": {
+              "type": "hangoutsMeet"
+            },
+            "name": "Google Meet",
+            "iconUri": "https://fonts.gstatic.com/s/i/productlogos/meet_2020q4/v6/icon.png"
+          },
+          "conferenceId": "hvq-sdtk-pwe"
+        }
+      },
+      {
+        "kind": "calendar#event",
+        "etag": "\"3544762084000\"",
+        "id": "7k4476q0v5h2m8t1c4n6r9b3",
+        "status": "confirmed",
+        "htmlLink": "https://www.google.com/calendar/event?eid=N2t4476cTB2NWgybTh0MWM",
+        "created": "2026-12-01T10:12:44.000Z",
+        "updated": "2026-12-14T16:40:01.042Z",
+        "summary": "Quarterly review: Marlowe Foods",
+        "creator": {
+          "email": "team@harbourpine.example",
+          "self": true
+        },
+        "organizer": {
+          "email": "team@harbourpine.example",
+          "self": true
+        },
+        "start": {
+          "dateTime": "2026-12-22T10:00:00-05:00",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-12-22T11:15:00-05:00",
+          "timeZone": "America/New_York"
+        },
+        "iCalUID": "7k4476q0v5h2m8t1c4n6r9b3@google.com",
+        "sequence": 1,
+        "reminders": {
+          "useDefault": true
+        },
+        "eventType": "default",
+        "location": "12 Quay Street, Bristol",
+        "description": "Bring the Q4 usage report."
+      },
+      {
+        "kind": "calendar#event",
+        "etag": "\"3544802084000\"",
+        "id": "7k4480q0v5h2m8t1c4n6r9b3",
+        "status": "confirmed",
+        "htmlLink": "https://www.google.com/calendar/event?eid=N2t4480cTB2NWgybTh0MWM",
+        "created": "2026-12-01T10:12:44.000Z",
+        "updated": "2026-12-14T16:40:01.042Z",
+        "summary": "Office closed",
+        "creator": {
+          "email": "team@harbourpine.example",
+          "self": true
+        },
+        "organizer": {
+          "email": "team@harbourpine.example",
+          "self": true
+        },
+        "start": {
+          "date": "2026-12-24"
+        },
+        "end": {
+          "date": "2026-12-29"
+        },
+        "iCalUID": "7k4480q0v5h2m8t1c4n6r9b3@google.com",
+        "sequence": 1,
+        "reminders": {
+          "useDefault": true
+        },
+        "eventType": "default",
+        "transparency": "opaque"
+      }
+    ]
+  }
+}

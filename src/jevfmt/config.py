@@ -1,8 +1,8 @@
-"""Loads and checks config/study.yaml and config/actions.yaml."""
+"""Loads and checks the files in config/."""
 
 from datetime import date
 from pathlib import Path
-from typing import Annotated, Self
+from typing import Annotated, Literal, Self
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import yaml
@@ -11,6 +11,10 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 ROOT = Path(__file__).resolve().parents[2]
 STUDY_FILE = ROOT / "config" / "study.yaml"
 ACTIONS_FILE = ROOT / "config" / "actions.yaml"
+SPECS_FILE = ROOT / "config" / "specs.yaml"
+QUERIES_DIR = ROOT / "config" / "queries"
+SCHEMAS_DIR = ROOT / "schemas"
+FIXTURES_DIR = ROOT / "fixtures"
 
 # A model ID pinned to a dated snapshot, such as typesafe/jev-1.16-20261216.
 Snapshot = Annotated[str, Field(pattern=r"^[a-z0-9-]+/[a-z0-9.-]+-20\d{6}$")]
@@ -82,10 +86,21 @@ class Study(Strict):
         return ZoneInfo(self.timezone)
 
 
+class Spec(Strict):
+    url: str = Field(pattern=r"^https://")
+    format: Literal["openapi", "google_discovery", "graphql"]
+    version: str
+    license: str
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+
 class Action(Strict):
     action: str = Field(pattern=r"^[A-Z0-9_]+$")
     app: str = Field(pattern=r"^[a-z0-9_]+$")
     held_out: bool = False
+    spec: str
+    operation: str
+    wrapped_in: str | None = None
 
 
 class Actions(Strict):
@@ -109,3 +124,7 @@ def load_study(path: Path = STUDY_FILE) -> Study:
 
 def load_actions(path: Path = ACTIONS_FILE) -> Actions:
     return Actions.model_validate(yaml.safe_load(path.read_text()))
+
+
+def load_specs(path: Path = SPECS_FILE) -> dict[str, Spec]:
+    return {name: Spec.model_validate(s) for name, s in yaml.safe_load(path.read_text()).items()}

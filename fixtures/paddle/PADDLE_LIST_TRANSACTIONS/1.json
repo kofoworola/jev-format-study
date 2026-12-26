@@ -1,0 +1,365 @@
+{
+  "id": "PADDLE_LIST_TRANSACTIONS/1",
+  "action": "PADDLE_LIST_TRANSACTIONS",
+  "now": "2026-12-19T09:00:00Z",
+  "args": {
+    "subscription_id": "sub_01kc8y5ehszzq0yv20ttx3166y"
+  },
+  "note": "The latest payment is past due. Amounts are text, in cents.",
+  "based_on": "published example and schema",
+  "response": {
+    "data": [
+      {
+        "id": "txn_01kc9b2m7wq4x8n5r1t6v3y0zc",
+        "status": "past_due",
+        "customer_id": "ctm_01hv8wt8nffez4p2t6typn4a5j",
+        "address_id": "add_01hv8y4jk511j9g2n9a2mexjbx",
+        "business_id": null,
+        "custom_data": null,
+        "origin": "subscription_recurring",
+        "collection_mode": "automatic",
+        "subscription_id": "sub_01kc8y5ehszzq0yv20ttx3166y",
+        "invoice_id": null,
+        "invoice_number": "325-10218",
+        "billing_details": null,
+        "billing_period": {
+          "starts_at": "2026-12-12T10:38:01.204118Z",
+          "ends_at": "2027-01-12T10:37:59.556997Z"
+        },
+        "currency_code": "EUR",
+        "discount_id": null,
+        "created_at": "2026-12-12T10:38:01.204118Z",
+        "updated_at": "2026-12-12T10:38:02.881540Z",
+        "billed_at": "2026-12-12T10:38:02.881540Z",
+        "revised_at": null,
+        "items": [
+          {
+            "price": {
+              "id": "pri_01gsz8x8sawmvhz1pv30nge1ke",
+              "description": "Monthly",
+              "type": "standard",
+              "name": "Monthly (per seat)",
+              "product_id": "pro_01gsz4t5hdjse780zja8vvr7jg",
+              "billing_cycle": {
+                "interval": "month",
+                "frequency": 1
+              },
+              "trial_period": null,
+              "tax_mode": "account_setting",
+              "unit_price": {
+                "amount": "2450",
+                "currency_code": "EUR"
+              },
+              "unit_price_overrides": [],
+              "custom_data": null,
+              "quantity": {
+                "minimum": 1,
+                "maximum": 999
+              },
+              "status": "active",
+              "created_at": "2023-02-23T13:55:22.538367Z",
+              "updated_at": "2024-04-11T13:54:52.254748Z",
+              "import_meta": null
+            },
+            "quantity": 3,
+            "proration": {
+              "rate": "1",
+              "billing_period": {
+                "starts_at": "2024-05-12T10:18:47.635628Z",
+                "ends_at": "2024-06-12T10:18:47.635628Z"
+              }
+            }
+          }
+        ],
+        "details": {
+          "tax_rates_used": [
+            {
+              "tax_rate": "0.2",
+              "totals": {
+                "subtotal": "7350",
+                "tax": "1470",
+                "discount": "0",
+                "total": "8820"
+              }
+            }
+          ],
+          "totals": {
+            "subtotal": "7350",
+            "tax": "1470",
+            "discount": "0",
+            "total": "8820",
+            "grand_total": "8820",
+            "grand_total_tax": "1470",
+            "fee": null,
+            "credit": "0",
+            "credit_to_balance": "0",
+            "balance": "8820",
+            "earnings": null,
+            "currency_code": "EUR"
+          },
+          "adjusted_totals": {
+            "subtotal": "7350",
+            "tax": "1470",
+            "total": "8820",
+            "grand_total": "8820",
+            "grand_total_tax": "1470",
+            "fee": "0",
+            "earnings": "0",
+            "currency_code": "EUR",
+            "retained_fee": "0"
+          },
+          "payout_totals": null,
+          "adjusted_payout_totals": null,
+          "line_items": [
+            {
+              "id": "txnitm_01kc9b2m7wq4x8n5r1t6v3y0zc",
+              "price_id": "pri_01gsz8x8sawmvhz1pv30nge1ke",
+              "quantity": 3,
+              "totals": {
+                "subtotal": "7350",
+                "tax": "1470",
+                "discount": "0",
+                "total": "8820"
+              },
+              "product": {
+                "id": "pro_01gsz4t5hdjse780zja8vvr7jg",
+                "name": "Ledgerleaf Pro",
+                "description": "Bookkeeping for small teams.",
+                "type": "standard",
+                "tax_category": "standard",
+                "image_url": "https://assets.ledgerleaf.example/bT1XUOJAQhOUxGs83cbk_pro.png",
+                "custom_data": null,
+                "status": "active",
+                "created_at": "2023-02-23T12:43:46.605Z",
+                "updated_at": "2024-04-05T15:53:44.687Z",
+                "import_meta": null
+              },
+              "tax_rate": "0.2",
+              "unit_totals": {
+                "subtotal": "2450",
+                "tax": "490",
+                "discount": "0",
+                "total": "2940"
+              },
+              "proration": {
+                "rate": "1",
+                "billing_period": {
+                  "starts_at": "2024-05-12T10:18:47.635628Z",
+                  "ends_at": "2024-06-12T10:18:47.635628Z"
+                }
+              }
+            }
+          ]
+        },
+        "payments": [
+          {
+            "payment_attempt_id": "ff8123f6-9cfc-4f04-9984-75e4ad04b169",
+            "stored_payment_method_id": "281ff2ca-8550-42b9-bf39-15948e7de62d",
+            "payment_method_id": "paymtd_01hv8x1tpjfnttxddw73xnqx6s",
+            "amount": "8820",
+            "status": "error",
+            "error_code": "authentication_failed",
+            "method_details": {
+              "type": "card",
+              "underlying_details": null,
+              "south_korea_local_card": null,
+              "card": {
+                "type": "visa",
+                "last4": "3184",
+                "expiry_month": 4,
+                "expiry_year": 2028,
+                "cardholder_name": "Noor Haddad"
+              },
+              "paypal": null
+            },
+            "created_at": "2026-12-12T10:38:02.881540Z",
+            "captured_at": null
+          }
+        ],
+        "checkout": {
+          "url": "https://ledgerleaf.example/pay?_ptxn=txn_01kc9b2m7wq4x8n5r1t6v3y0zc"
+        }
+      },
+      {
+        "id": "txn_01kc0f6h3dj9s2k7p5g8a1e4ub",
+        "status": "completed",
+        "customer_id": "ctm_01hv8wt8nffez4p2t6typn4a5j",
+        "address_id": "add_01hv8y4jk511j9g2n9a2mexjbx",
+        "business_id": null,
+        "custom_data": null,
+        "origin": "subscription_recurring",
+        "collection_mode": "automatic",
+        "subscription_id": "sub_01kc8y5ehszzq0yv20ttx3166y",
+        "invoice_id": "inv_01hv8wnzafnbv52m4zs73gghrq",
+        "invoice_number": "325-10144",
+        "billing_details": null,
+        "billing_period": {
+          "starts_at": "2026-11-12T10:37:59.556997Z",
+          "ends_at": "2026-12-12T10:37:59.556997Z"
+        },
+        "currency_code": "EUR",
+        "discount_id": null,
+        "created_at": "2026-11-12T10:38:00.118204Z",
+        "updated_at": "2026-11-12T10:38:03.450772Z",
+        "billed_at": "2026-11-12T10:38:03.450772Z",
+        "revised_at": null,
+        "items": [
+          {
+            "price": {
+              "id": "pri_01gsz8x8sawmvhz1pv30nge1ke",
+              "description": "Monthly",
+              "type": "standard",
+              "name": "Monthly (per seat)",
+              "product_id": "pro_01gsz4t5hdjse780zja8vvr7jg",
+              "billing_cycle": {
+                "interval": "month",
+                "frequency": 1
+              },
+              "trial_period": null,
+              "tax_mode": "account_setting",
+              "unit_price": {
+                "amount": "2450",
+                "currency_code": "EUR"
+              },
+              "unit_price_overrides": [],
+              "custom_data": null,
+              "quantity": {
+                "minimum": 1,
+                "maximum": 999
+              },
+              "status": "active",
+              "created_at": "2023-02-23T13:55:22.538367Z",
+              "updated_at": "2024-04-11T13:54:52.254748Z",
+              "import_meta": null
+            },
+            "quantity": 2,
+            "proration": {
+              "rate": "1",
+              "billing_period": {
+                "starts_at": "2024-05-12T10:18:47.635628Z",
+                "ends_at": "2024-06-12T10:18:47.635628Z"
+              }
+            }
+          }
+        ],
+        "details": {
+          "tax_rates_used": [
+            {
+              "tax_rate": "0.2",
+              "totals": {
+                "subtotal": "4900",
+                "tax": "980",
+                "discount": "0",
+                "total": "5880"
+              }
+            }
+          ],
+          "totals": {
+            "subtotal": "4900",
+            "tax": "980",
+            "discount": "0",
+            "total": "5880",
+            "grand_total": "5880",
+            "grand_total_tax": "980",
+            "fee": "344",
+            "credit": "0",
+            "credit_to_balance": "0",
+            "balance": "0",
+            "earnings": "4556",
+            "currency_code": "EUR"
+          },
+          "adjusted_totals": {
+            "subtotal": "4900",
+            "tax": "980",
+            "total": "5880",
+            "grand_total": "5880",
+            "grand_total_tax": "980",
+            "fee": "344",
+            "earnings": "4556",
+            "currency_code": "EUR",
+            "retained_fee": "0"
+          },
+          "payout_totals": null,
+          "adjusted_payout_totals": null,
+          "line_items": [
+            {
+              "id": "txnitm_01kc0f6h3dj9s2k7p5g8a1e4ub",
+              "price_id": "pri_01gsz8x8sawmvhz1pv30nge1ke",
+              "quantity": 2,
+              "totals": {
+                "subtotal": "4900",
+                "tax": "980",
+                "discount": "0",
+                "total": "5880"
+              },
+              "product": {
+                "id": "pro_01gsz4t5hdjse780zja8vvr7jg",
+                "name": "Ledgerleaf Pro",
+                "description": "Bookkeeping for small teams.",
+                "type": "standard",
+                "tax_category": "standard",
+                "image_url": "https://assets.ledgerleaf.example/bT1XUOJAQhOUxGs83cbk_pro.png",
+                "custom_data": null,
+                "status": "active",
+                "created_at": "2023-02-23T12:43:46.605Z",
+                "updated_at": "2024-04-05T15:53:44.687Z",
+                "import_meta": null
+              },
+              "tax_rate": "0.2",
+              "unit_totals": {
+                "subtotal": "2450",
+                "tax": "490",
+                "discount": "0",
+                "total": "2940"
+              },
+              "proration": {
+                "rate": "1",
+                "billing_period": {
+                  "starts_at": "2024-05-12T10:18:47.635628Z",
+                  "ends_at": "2024-06-12T10:18:47.635628Z"
+                }
+              }
+            }
+          ]
+        },
+        "payments": [
+          {
+            "payment_attempt_id": "37658fc8-5290-4384-a459-1e7a4e37174d",
+            "stored_payment_method_id": "281ff2ca-8550-42b9-bf39-15948e7de62d",
+            "payment_method_id": "paymtd_01hv8x1tpjfnttxddw73xnqx6s",
+            "amount": "5880",
+            "status": "captured",
+            "error_code": null,
+            "method_details": {
+              "type": "card",
+              "underlying_details": null,
+              "south_korea_local_card": null,
+              "card": {
+                "type": "visa",
+                "last4": "3184",
+                "expiry_month": 4,
+                "expiry_year": 2028,
+                "cardholder_name": "Noor Haddad"
+              },
+              "paypal": null
+            },
+            "created_at": "2026-11-12T10:38:03.450772Z",
+            "captured_at": "2026-11-12T10:38:03.450772Z"
+          }
+        ],
+        "checkout": {
+          "url": "https://ledgerleaf.example/pay?_ptxn=txn_01kc0f6h3dj9s2k7p5g8a1e4ub"
+        }
+      }
+    ],
+    "meta": {
+      "request_id": "3f0b6d0e-5a77-4c0b-9a53-0f1c2f4bd7a1",
+      "pagination": {
+        "per_page": 30,
+        "next": "https://api.paddle.com/transactions?after=txn_01kc0f6h3dj9s2k7p5g8a1e4ub",
+        "has_more": false,
+        "estimated_total": 2
+      }
+    }
+  }
+}

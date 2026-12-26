@@ -48,13 +48,17 @@ def test_unknown_timezone_is_rejected(raw):
         Study.model_validate(raw)
 
 
+def action(name, **extra):
+    return {"action": name, "app": "x", "spec": "x", "operation": "get /x"} | extra
+
+
 def test_app_cannot_be_partly_held_out():
     with pytest.raises(ValidationError, match="partly held out"):
         Actions.model_validate(
             {
                 "actions": [
-                    {"action": "X_ONE", "app": "x", "held_out": True},
-                    {"action": "X_TWO", "app": "x"},
+                    action("X_ONE", held_out=True),
+                    action("X_TWO"),
                 ]
             }
         )
@@ -62,4 +66,4 @@ def test_app_cannot_be_partly_held_out():
 
 def test_duplicate_action_is_rejected():
     with pytest.raises(ValidationError, match="listed twice"):
-        Actions.model_validate({"actions": [{"action": "X_ONE", "app": "x"}] * 2})
+        Actions.model_validate({"actions": [action("X_ONE")] * 2})
