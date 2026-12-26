@@ -1,0 +1,7 @@
+# The actions to mock. Filled in at the start of phase 1.
+#
+# Each entry:
+#   - action: APP_ACTION_NAME      uppercase, unique
+#     app: app_name                lowercase
+#     held_out: false              true puts the whole app in the test set only
+actions: []
