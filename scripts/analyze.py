@@ -277,7 +277,10 @@ def main() -> None:
     # --- other models and the baselines
     rows, bells = [], []
     for model in (primary, *study.decision.comparison_models):
-        s = an.score_table(cases, COMPARED, log_of(model))
+        # Credit ran short, so some models have read only two formats of the test set.
+        seen = {f for r in log_of(model) for f in r["formats"] if "score" in r}
+        chosen = COMPARED if {name(f) for f in COMPARED} <= seen else (RAW, by_name("readable"))
+        s = an.score_table(cases, chosen, log_of(model))
         r = an.wide(s, limit)
         for f, g in s.groupby("format"):
             _, _, p = an.mcnemar(r[f].to_numpy(), r["raw"].to_numpy())
@@ -287,17 +290,24 @@ def main() -> None:
         bells.append((model.split("/")[1].rsplit("-", 1)[0], by["raw"], by["readable"]))
     section("Decision models", pd.DataFrame(rows), "models")
 
-    small = subset(cases, JUDGE_PAIRS)
+    # Uses the development set for as long as the judge hasn't read the test set.
+    where = split if log_of(study.llm.judge_model) else "development"
+    small = subset(load_cases(where), JUDGE_PAIRS)
     ids = {c["id"] for c in small}
-    judge = an.score_table(small, (RAW, by_name(BEST)), log_of(study.llm.judge_model))
+    judge = an.score_table(
+        small, (RAW, by_name(BEST)), log_of(study.llm.judge_model, "development")
+    )
     rows = []
-    for who, table in (("LLM judge", judge), ("Jev", d[d["case"].isin(ids)])):
+    for who, table in (
+        ("LLM judge", judge),
+        ("Jev", (d if where == split else dev).query("case in @ids")),
+    ):
         for f in ("raw", BEST):
             g = table[table["format"] == f]
             ci = an.intervals(g, limit, "pair", DRAWS, seed)["accuracy"]
             rows.append({"who": who, "format": f, **an.metrics(g, limit), "accuracy 95%": f"{ci[0]:.3f}–{ci[1]:.3f}",
                          "median_seconds": g["seconds"].median(), "usd_per_1000": 1000 * g["cost"].mean()})  # fmt: skip
-    section("LLM judge, on a subset", pd.DataFrame(rows), "judge",
+    section(f"LLM judge, on part of the {where} set", pd.DataFrame(rows), "judge",
             f"{len(small)} cases: {JUDGE_PAIRS} pairs from each action. Judge: `{study.llm.judge_model}`.")  # fmt: skip
 
     code = pd.DataFrame([{"case": c["id"], "type": (c["hallucination"] or {}).get("type", "supported"),

@@ -199,7 +199,7 @@ For supported drafts, this is the false alarm rate.
 | nemotron-3.5-decision-8b-20261208 | split | 0.758 | 0.142 | 0.342 | 0.837 | 1.000 | 0.605 | 0.073 |
 | nemotron-3.5-decision-8b-20261208 | times | 0.756 | 0.142 | 0.346 | 0.838 | 1.000 | 0.657 | 0.076 |
 
-## LLM judge, on a subset
+## LLM judge, on part of the development set
 
 80 cases: 4 pairs from each action. Judge: `openai/gpt-6.2-sol-20261117`.
 

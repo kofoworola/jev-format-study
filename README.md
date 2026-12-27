@@ -4,7 +4,9 @@ This repository holds the harness and dataset for an experiment with one questio
 
 An AI agent runs an action, such as listing a customer's invoices, and drafts a reply from the result. A decision model then scores whether the draft says something that the result doesn't support. The study shows the model the same result in different formats and compares its accuracy. It doesn't depend on any one agent framework or integration platform.
 
-**Status:** the configuration and the mock action results are in place. The labelled cases, the runner, and the results are not here yet.
+**Result:** writing dates, times, and money the way a person would raised Jev's accuracy from 84.0% to 97.4% on 1,300 test cases. No other property changed it by more than a point. [REPORT.md](REPORT.md) has the details and the limits.
+
+**Status:** complete, except that two people still have to check a sample of the labels.
 
 ## Format properties
 
@@ -50,6 +52,33 @@ You need [uv](https://docs.astral.sh/uv/). To run the experiment itself, you als
 ## Costs
 
 Scripts that call outside services do a dry run on at most five cases by default, and call nothing. To make real calls, which can cost money, add `--live`.
+
+## Repeat the analysis
+
+Every model score is in the repository, so this needs no API key and costs nothing. To rebuild the tables and figures in `results/test/`, run:
+
+```bash
+uv run python scripts/analyze.py --split test
+```
+
+## Check the labels
+
+1. Give `data/annotation/annotator_a.csv` and `annotator_b.csv` to two people. Each fills in the `answer` column with `supported` or `made up`, without seeing the other's answers.
+2. Print Cohen's kappa and the label noise:
+
+   ```bash
+   uv run python scripts/annotation.py score
+   ```
+
+## Score the cases again
+
+Without `--live`, the runner prints a sample and calls nothing. With it, the runner skips the calls that are already logged, and stops at the budget in `config/study.yaml`.
+
+```bash
+uv run python scripts/run_models.py --split test --live
+```
+
+To finish the two comparisons that the test set lacks, first raise `budget_usd` and commit the change. Then run the same command with `--formats compared` and `--model` set to a comparison model, or with `--pairs-per-action 4`, `--formats raw,lines+readable+implied`, and the judge model.
 
 ## Rebuild the fixtures
 
