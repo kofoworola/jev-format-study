@@ -47,29 +47,83 @@ def test_unfinished_or_unknown_answers_stop_the_scoring(answers):
         annotation.compare({"a": rows(*answers)}, TRUTH)
 
 
-def test_the_page_saves_answers_and_never_sends_labels(tmp_path):
-    path = tmp_path / "annotator_a.csv"
-    path.write_bytes(annotation.FILES["a"].read_bytes())
-    before = annotation.read(path)
-    http = annotation.server(path, 0)
+def test_three_people_get_fleiss_kappa_and_the_majority_decides():
+    right = rows("supported", "made up", "supported", "made up")
+    wrong = rows("supported", "supported", "supported", "made up")
+    out = annotation.compare(
+        {"a": wrong, "b": right, "c": wrong, "d": rows("made up", "", "", "")},
+        TRUTH,
+        {"a": "Ann", "b": "Ben", "c": "Cy", "d": "Di"},
+    )
+    assert out[1] == "Fleiss' kappa: 0.625"
+    assert out[3] == "  2: labelled hallucinated, answered supported by 2 of 3"
+    assert "Ben: differs on 0 (0.0%)" in out
+    assert out[-1] == "left out, not finished: Di (1 of 4)"
+
+
+def test_each_person_can_open_and_change_only_their_own_answers(tmp_path):
+    cases = [
+        {"number": str(n), "answer": "supported", "comment": "mine", "draft_reply": "Hi"}
+        for n in range(20)
+    ]
+    annotation.write_rows(tmp_path / "annotator_a.csv", cases)
+    (tmp_path / "annotators.json").write_text('{"a": {"name": "Ann"}}')
+    links = tmp_path / "links.json"
+    people = annotation.People(tmp_path, links)
+    http = annotation.server(people, 0)
     threading.Thread(target=http.serve_forever, daemon=True).start()
-    url = f"http://127.0.0.1:{http.server_port}"
 
-    def post(body, kind="application/json"):
-        data = json.dumps(body).encode()
-        request = urllib.request.Request(f"{url}/save", data, {"Content-Type": kind})
-        return urllib.request.urlopen(request).status
+    def call(path, key, body=None, kind="application/json"):
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{http.server_port}{path}",
+            None if body is None else json.dumps(body).encode(),
+            {"Content-Type": kind, "X-Review-Key": key},
+        )
+        try:
+            with urllib.request.urlopen(request) as r:
+                assert "noindex" in r.headers["X-Robots-Tag"]
+                return r.status, r.read()
+        except urllib.error.HTTPError as e:
+            return e.code, e.read()
 
+    invite = people.keys["invite"]
     try:
-        cases = json.load(urllib.request.urlopen(f"{url}/cases"))
-        assert "label" not in cases[0] and "hallucination" not in cases[0]
-        good = {"number": before[5]["number"], "answer": "made up", "comment": "é, “x”"}
-        assert post(good) == 200
-        for body, kind in ((good | {"answer": "no"}, "application/json"), (good, "text/plain")):
-            with pytest.raises(urllib.error.HTTPError):
-                post(body, kind)
+        assert call("/", "")[0] == 200
+        for path in ("/me", "/cases", "/fields"):
+            assert call(path, "")[0] == call(path, "wrong")[0] == 403
+        assert call("/cases", invite)[0] == 403
+        assert call("/join", people.keys["a"], {"name": "Eve"})[0] == 403
+        assert call("/join", "", {"name": "Eve"})[0] == 403
+
+        status, body = call("/join", invite, {"name": "  Zoë   Li "})
+        key = json.loads(body)["key"]
+        assert status == 200
+        assert json.loads(call("/me", key)[1])["name"] == "Zoë Li"
+        assert call("/join", invite, {"name": "zoë li"})[0] == 409
+        assert call("/join", invite, {"name": "ann"})[0] == 409
+        assert call("/join", invite, {"name": " "})[0] == 409
+
+        given = json.loads(call("/cases", key)[1])
+        assert {r["number"] for r in given} == {r["number"] for r in cases}
+        assert not any(r["answer"] or r["comment"] for r in given)
+
+        good = {"number": "5", "answer": "made up", "comment": "é, “x”"}
+        assert call("/save", key, good)[0] == 200
+        assert call("/save", invite, good)[0] == 403
+        assert call("/save", key, good | {"answer": "no"})[0] == 400
+        assert call("/save", key, good | {"comment": 5})[0] == 400
+        assert call("/save", key, good | {"comment": "x" * 30_000})[0] == 400
+        assert call("/save", key, good, "text/plain")[0] == 400
     finally:
         http.shutdown()
         http.server_close()
-    before[5] |= {"answer": "made up", "comment": "é, “x”"}
-    assert annotation.read(path) == before
+    assert annotation.read(tmp_path / "annotator_a.csv") == cases
+    saved = [r for r in annotation.read(tmp_path / "annotator_b.csv") if r["answer"]]
+    assert [(r["number"], r["answer"], r["comment"]) for r in saved] == [("5", "made up", "é, “x”")]
+    # After a restart, the same links work.
+    assert annotation.People(tmp_path, links).find(key) == "b"
+
+
+def test_the_annotation_files_never_hold_labels():
+    for path in annotation.FOLDER.glob("annotator_?.csv"):
+        assert not {"label", "hallucination", "id"} & set(annotation.read(path)[0])

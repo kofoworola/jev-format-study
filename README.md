@@ -63,7 +63,9 @@ uv run python scripts/analyze.py --split test
 
 ## Check the labels
 
-One person is enough to estimate how many labels are wrong. Cohen's kappa needs a second person.
+One person is enough to estimate how many labels are wrong. Measuring how well people agree needs at least two. Each person works alone, and doesn't look at the dataset or discuss cases until everyone has finished.
+
+To share the page with others, first install [ngrok](https://ngrok.com/download) and sign in to it.
 
 1. Optional: to see what each field of a result means, download the descriptions. They come from the providers' API specs. If `COMPOSIO_API_KEY` is set, Composio's schemas fill the gaps.
 
@@ -77,10 +79,14 @@ One person is enough to estimate how many labels are wrong. Cohen's kappa needs 
    uv run python scripts/annotation.py review
    ```
 
-   A second person adds `--who b`, and doesn't look at the first person's answers.
+   Your own page opens in the browser, and the command prints an invite link for others. The links work only while the command runs. To keep the page on your computer, add `--local`.
 
-3. For each of the 181 cases, choose **Supported** if every claim in the reply follows from the result, and **Made up** if any claim doesn't. Each answer is saved to `data/annotation/`, so you can stop and continue later.
-4. Compare the answers with the labels:
+3. Share the invite link. Each person enters the name to credit, and gets a file of their own in `data/annotation/`. The names are in `data/annotation/annotators.json`.
+
+   Without an ngrok domain of your own, the address can change each time you start the command. The command prints a new personal link for each person, so send them theirs. If you have a domain, add `--url https://your-domain` to keep the links the same.
+
+4. For each of the 181 cases, choose **Supported** if every claim in the reply follows from the result, and **Made up** if any claim doesn't. The page has a guide. Each answer is saved right away, so you can stop and continue later.
+5. Compare the answers with the labels. Anyone who hasn't finished is left out:
 
    ```bash
    uv run python scripts/annotation.py score
