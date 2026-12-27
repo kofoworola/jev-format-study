@@ -68,7 +68,7 @@ In the three other models, each of the other five properties alone moved accurac
 
 ## Limits
 
-- **Nobody has checked the labels yet.** Two people need to annotate the 181 cases in `data/annotation/`. Until then, label noise and Cohen's kappa are unknown.
+- **Nobody has checked the labels yet.** One of the authors will check the 181 cases in `data/annotation/`. Until then, the share of wrong labels is unknown. Agreement between people (Cohen's kappa) stays unknown unless a second person checks them too.
 - **Some labels are debatable.** Snoozed Intercom conversations also count as open, and an empty list of slots is labelled "fully booked". Without those 9 pairs, raw JSON gets 84.2% and the best format 99.0%, so the conclusion stands.
 - **The mocks aren't live data.** Their structure follows published API specs, but the values are made up.
 - **The errors are controlled.** Each hallucinated draft has one planted error of six types, in roughly equal numbers. Real mistakes have a different mix, so the size of the gain won't carry over directly. A sixth of the hallucinations are wrong weekdays, which favors formats that print the weekday.
@@ -83,7 +83,7 @@ In the three other models, each of the other five properties alone moved accurac
 - For the later runs, `budget_usd` in `config/study.yaml` went from 12 to 14. No other setting changed.
 - `scripts/analyze.py` changed after the first test run, to handle the missing runs and then to include them. Jev's results didn't change.
 
-The check without debatable labels was added after the results were known.
+One person checks the sample of labels instead of two. The check without debatable labels was added after the results were known.
 
 ## Files
 

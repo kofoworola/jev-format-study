@@ -6,7 +6,7 @@ An AI agent runs an action, such as listing a customer's invoices, and drafts a 
 
 **Result:** writing dates, times, and money the way a person would raised Jev's accuracy from 84.0% to 97.4% on 1,300 test cases. No other property changed it by more than a point. [REPORT.md](REPORT.md) has the details and the limits.
 
-**Status:** complete, except that two people still have to check a sample of the labels.
+**Status:** complete, except that a person still has to check a sample of the labels.
 
 ## Format properties
 
@@ -63,8 +63,18 @@ uv run python scripts/analyze.py --split test
 
 ## Check the labels
 
-1. Give `data/annotation/annotator_a.csv` and `annotator_b.csv` to two people. Each fills in the `answer` column with `supported` or `made up`, without seeing the other's answers.
-2. Print Cohen's kappa and the label noise:
+One person is enough to estimate how many labels are wrong. Cohen's kappa needs a second person.
+
+1. Open the review page:
+
+   ```bash
+   uv run python scripts/annotation.py review
+   ```
+
+   A second person adds `--who b`, and doesn't look at the first person's answers.
+
+2. For each of the 181 cases, choose **Supported** if every claim in the reply follows from the result, and **Made up** if any claim doesn't. Each answer is saved to `data/annotation/`, so you can stop and continue later.
+3. Compare the answers with the labels:
 
    ```bash
    uv run python scripts/annotation.py score
