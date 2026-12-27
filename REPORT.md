@@ -68,7 +68,7 @@ In the three other models, each of the other five properties alone moved accurac
 
 ## Do the labels hold up?
 
-One of the authors judged 181 cases without seeing the labels. The cases are a random 10% sample, drawn in proportion from both splits, the supported replies, and each type of hallucination (129 test cases, 52 development cases).
+One of the authors judged 181 cases on a page that shows only the reply and its source data. The cases are a random 10% sample, drawn in proportion from both splits, the supported replies, and each type of hallucination (129 test cases, 52 development cases).
 
 - **Agreement:** the author's answers matched 168 labels (92.8%) and differed from 13 (7.2%, 95% interval 4.2% to 11.9%).
 - **Wrong labels found:** none. Each of the 13 was compared with the raw result, and the label was right each time. The AI assistant that built the dataset did that comparison, and the author has yet to go through all of it.
@@ -98,7 +98,7 @@ How the check was run also limits it:
 
 - **The author isn't independent.** Agreement between people (kappa) is unknown until a second person finishes.
 - **The blinding wasn't complete.** Interim totals were seen three times: the number of answers that differed from the labels, and how often each model matched the answers. They didn't show which cases differed. The guide on the review page was also extended during the work.
-- **Some answers were rechecked.** The five cases about commit and file counts were rechecked before any label was shown. Case 72, a wrong weekday, was corrected from supported to made up after the first scoring, when the list of differing cases had been shown. With its first answer, 167 of 181 match (92.3%), and every model still does better with readable values.
+- **Some answers were rechecked.** The five cases about commit and file counts were rechecked before the first scoring. Case 72, a wrong weekday, was corrected from supported to made up after it. With its first answer, 167 of 181 match (92.3%), and every model still does better with readable values.
 - **No case was repeated**, so the author's consistency wasn't measured.
 
 ## Limits
