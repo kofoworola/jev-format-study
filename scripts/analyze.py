@@ -294,9 +294,7 @@ def main() -> None:
     where = split if log_of(study.llm.judge_model) else "development"
     small = subset(load_cases(where), JUDGE_PAIRS)
     ids = {c["id"] for c in small}
-    judge = an.score_table(
-        small, (RAW, by_name(BEST)), log_of(study.llm.judge_model, "development")
-    )
+    judge = an.score_table(small, (RAW, by_name(BEST)), log_of(study.llm.judge_model, where))
     rows = []
     for who, table in (
         ("LLM judge", judge),
