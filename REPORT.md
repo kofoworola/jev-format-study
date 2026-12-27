@@ -13,7 +13,7 @@
 
 "All six" is as accurate as the best format at about half the length. Each call costs 43% less than with raw JSON.
 
-These figures rest on labels that no person has checked yet. See "Limits".
+One of the authors checked a sample of the labels and found none that were wrong. See "Do the labels hold up?".
 
 ## The six properties
 
@@ -66,9 +66,46 @@ In the three other models, each of the other five properties alone moved accurac
 - **Code check:** comparing dates and times in code gives no false alarms, and gets 98.7% of the supported drafts and time errors right. Jev gets 98.5% of them with its best format. The code can't see any other kind of error.
 - **LLM judge:** on 200 test cases, GPT-6.2 Sol got 96.0% right with raw JSON, where Jev got 84.5% (McNemar, p = 3e-05, exploratory). With the best format, the sample shows no clear difference: 98.5% for the judge and 97.5% for Jev (p = 0.69). The judge costs about 90 times as much per call and takes about four times as long.
 
+## Do the labels hold up?
+
+One of the authors judged 181 cases without seeing the labels. The cases are a random 10% sample, drawn in proportion from both splits, the supported replies, and each type of hallucination (129 test cases, 52 development cases).
+
+- **Agreement:** the author's answers matched 167 labels (92.3%) and differed from 14 (7.7%, 95% interval 4.7% to 12.6%).
+- **Wrong labels found:** none. Each of the 14 was compared with the raw result, and the label was right each time. The AI assistant that built the dataset did that comparison, and the author has yet to go through all of it.
+
+| Type of reply | Author matched the label |
+|---|---|
+| Supported | 89 of 91 |
+| Unit error | 17 of 17 |
+| Out of range | 6 of 6 |
+| Contradicted status | 15 of 16 |
+| Wrong value | 15 of 17 |
+| Wrong weekday | 13 of 17 |
+| Invented detail | 12 of 17 |
+
+The main result doesn't depend on the labels. With the author's answers in their place, every model still does better with readable values than with raw JSON:
+
+| Model | Raw JSON | Readable values | All six |
+|---|---|---|---|
+| Jev 1.16 | 79.6% | 90.1% | 91.2% |
+| Gemini Decision 2 | 84.5% | 90.1% | 91.7% |
+| Nemotron 3.5 Decision 8B | 77.3% | 87.3% | 85.6% |
+| GPT-6 Luna Decisions | 69.6% | 78.5% | 77.9% |
+
+For Jev, readable values fixed 24 cases and broke 5 (McNemar, p = 0.0005), and all six properties fixed 25 and broke 4 (p = 0.0001). These tests are exploratory, and aren't corrected for multiple comparisons.
+
+How the check was run also limits it:
+
+- **The author isn't independent.** Agreement between people (kappa) is unknown until a second person finishes.
+- **The blinding wasn't complete.** During the work, the author saw the number of disagreements and the models' totals three times, but not which cases differed. The author also asked the assistant how to read some fields and cases, and got general rules rather than answers.
+- **Some answers were rechecked.** After learning that pull request results include commit and file counts, the author went back over all five cases that mention them, before seeing any labels.
+- **No case was repeated**, so the author's consistency wasn't measured.
+
+The figures use the answers given before the labels were shown.
+
 ## Limits
 
-- **Nobody has checked the labels yet.** One of the authors and a few volunteers are checking the 181 cases in `data/annotation/`. Until they finish, the share of wrong labels and the agreement between people (kappa) are unknown.
+- **One person has checked the labels.** That person is an author, and saw 10% of the cases. See "Do the labels hold up?".
 - **Some labels are debatable.** Snoozed Intercom conversations also count as open, and an empty list of slots is labelled "fully booked". Without those 9 pairs, raw JSON gets 84.2% and the best format 99.0%, so the conclusion stands.
 - **The mocks aren't live data.** Their structure follows published API specs, but the values are made up.
 - **The errors are controlled.** Each hallucinated draft has one planted error of six types, in roughly equal numbers. Real mistakes have a different mix, so the size of the gain won't carry over directly. A sixth of the hallucinations are wrong weekdays, which favors formats that print the weekday.
@@ -83,10 +120,11 @@ In the three other models, each of the other five properties alone moved accurac
 - For the later runs, `budget_usd` in `config/study.yaml` went from 12 to 14. No other setting changed.
 - `scripts/analyze.py` changed after the first test run, to handle the missing runs and then to include them. Jev's results didn't change.
 
-One author and a few volunteers check the sample of labels, instead of two people. Volunteers join through a shared link and are credited by name. With three or more people, agreement is Fleiss' kappa instead of Cohen's, and a label counts as wrong if more than half disagree with it. The check without debatable labels was added after the results were known.
+One author has checked the sample of labels, instead of two people. Volunteers can also check it, but none has finished. They join through a shared link and are credited by name. With three or more people, agreement is Fleiss' kappa instead of Cohen's, and a label counts as wrong if more than half disagree with it. The check without debatable labels was added after the results were known.
 
 ## Files
 
 - [results/test/RESULTS.md](results/test/RESULTS.md): every table, including breakdowns by app, action, error type, and wrapper
 - `results/test/formats.csv`: all 64 formats
+- `results/label_check/`: the author's answers compared with the labels and the models
 - `results/calls/`: one line for each model call. The study cost $12.06.

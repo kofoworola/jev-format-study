@@ -6,7 +6,7 @@ An AI agent runs an action, such as listing a customer's invoices, and drafts a 
 
 **Result:** writing dates, times, and money the way a person would raised Jev's accuracy from 84.0% to 97.4% on 1,300 test cases. No other property changed it by more than a point. [REPORT.md](REPORT.md) has the details and the limits.
 
-**Status:** complete, except that a person still has to check a sample of the labels.
+**Status:** complete. One author has checked a sample of the labels, and a second person still has to.
 
 ## Format properties
 
@@ -90,6 +90,12 @@ To share the page with others, first install [ngrok](https://ngrok.com/download)
 
    ```bash
    uv run python scripts/annotation.py score
+   ```
+
+6. Compare the answers with the models' decisions. For someone other than the first person, add `--who` and the letter in their file name:
+
+   ```bash
+   uv run python scripts/label_check.py
    ```
 
 ## Score the cases again

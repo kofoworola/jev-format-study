@@ -1,0 +1,8 @@
+type,agrees,cases
+contradicted_status,15,16
+invented_detail,12,17
+out_of_range,6,6
+supported,89,91
+unit_error,17,17
+wrong_value,15,17
+wrong_weekday,13,17
