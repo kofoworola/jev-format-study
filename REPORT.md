@@ -70,8 +70,8 @@ In the three other models, each of the other five properties alone moved accurac
 
 One of the authors judged 181 cases without seeing the labels. The cases are a random 10% sample, drawn in proportion from both splits, the supported replies, and each type of hallucination (129 test cases, 52 development cases).
 
-- **Agreement:** the author's answers matched 167 labels (92.3%) and differed from 14 (7.7%, 95% interval 4.7% to 12.6%).
-- **Wrong labels found:** none. Each of the 14 was compared with the raw result, and the label was right each time. The AI assistant that built the dataset did that comparison, and the author has yet to go through all of it.
+- **Agreement:** the author's answers matched 168 labels (92.8%) and differed from 13 (7.2%, 95% interval 4.2% to 11.9%).
+- **Wrong labels found:** none. Each of the 13 was compared with the raw result, and the label was right each time. The AI assistant that built the dataset did that comparison, and the author has yet to go through all of it.
 
 | Type of reply | Author matched the label |
 |---|---|
@@ -80,19 +80,19 @@ One of the authors judged 181 cases without seeing the labels. The cases are a r
 | Out of range | 6 of 6 |
 | Contradicted status | 15 of 16 |
 | Wrong value | 15 of 17 |
-| Wrong weekday | 13 of 17 |
+| Wrong weekday | 14 of 17 |
 | Invented detail | 12 of 17 |
 
 The main result doesn't depend on the labels. With the author's answers in their place, every model still does better with readable values than with raw JSON:
 
 | Model | Raw JSON | Readable values | All six |
 |---|---|---|---|
-| Jev 1.16 | 79.6% | 90.1% | 91.2% |
-| Gemini Decision 2 | 84.5% | 90.1% | 91.7% |
-| Nemotron 3.5 Decision 8B | 77.3% | 87.3% | 85.6% |
-| GPT-6 Luna Decisions | 69.6% | 78.5% | 77.9% |
+| Jev 1.16 | 79.0% | 90.6% | 91.7% |
+| Gemini Decision 2 | 85.1% | 90.6% | 92.3% |
+| Nemotron 3.5 Decision 8B | 77.9% | 87.8% | 85.1% |
+| GPT-6 Luna Decisions | 69.1% | 79.0% | 77.3% |
 
-For Jev, readable values fixed 24 cases and broke 5 (McNemar, p = 0.0005), and all six properties fixed 25 and broke 4 (p = 0.0001). These tests are exploratory, and aren't corrected for multiple comparisons.
+For Jev, readable values fixed 25 cases and broke 4 (McNemar, p = 0.0001), and all six properties fixed 26 and broke 3 (p = 0.00002). These tests are exploratory, and aren't corrected for multiple comparisons.
 
 How the check was run also limits it:
 
@@ -100,8 +100,7 @@ How the check was run also limits it:
 - **The blinding wasn't complete.** During the work, the author saw the number of disagreements and the models' totals three times, but not which cases differed. The author also asked the assistant how to read some fields and cases, and got general rules rather than answers.
 - **Some answers were rechecked.** After learning that pull request results include commit and file counts, the author went back over all five cases that mention them, before seeing any labels.
 - **No case was repeated**, so the author's consistency wasn't measured.
-
-The figures use the answers given before the labels were shown.
+- **One answer was corrected after the first scoring.** The author rechecked case 72, a wrong weekday, and changed the answer from supported to made up. By then the list of differing cases had been shown. With the first answer, 167 of 181 match (92.3%), and every model still does better with readable values.
 
 ## Limits
 

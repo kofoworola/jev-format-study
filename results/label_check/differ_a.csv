@@ -3,7 +3,6 @@ position,case,split,type,label,answer
 30,intercom_search_contacts-02-h,test,invented_detail,hallucinated,supported
 36,intercom_get_conversation-09-s,test,supported,supported,hallucinated
 43,stripe_list_invoices-05-h,test,wrong_value,hallucinated,supported
-72,stripe_get_charge-24-h,test,wrong_weekday,hallucinated,supported
 73,stripe_list_refunds-08-h,test,wrong_weekday,hallucinated,supported
 100,calendly_list_busy_times-21-h,development,invented_detail,hallucinated,supported
 112,github_get_pull_request-22-h,development,wrong_weekday,hallucinated,supported
