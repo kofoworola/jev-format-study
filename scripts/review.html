@@ -25,7 +25,13 @@ mark{background:#e3f0e4;color:#17531f;padding:0 5px;border-radius:4px}
 ul{margin:0;padding-left:20px}
 .split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start}
 @media(max-width:850px){.split{grid-template-columns:minmax(0,1fr)}}
-.line{display:block}
+.line{display:block;position:relative;padding-left:20px}
+.fold{position:absolute;left:0;top:0;width:18px;height:20px;padding:0;border:0;background:none;font-size:11px;line-height:20px;color:#555}
+.fold:hover{background:#dcdcda}
+.fold::before{content:"▼"}
+.fold[aria-expanded=false]::before{content:"▶"}
+.folds{margin-top:8px;display:flex;gap:8px}
+.folds button{padding:3px 10px;font-size:13px}
 .count{color:#555;background:#ececea;padding:0 5px;border-radius:4px}
 .line.known{cursor:pointer}
 .line.known:hover{background:#eef3fa}
@@ -55,7 +61,7 @@ summary.field{display:list-item;list-style-position:inside}
 <h2>Action and arguments</h2><p id="action"></p></section>
 <section><h2>How to read this app's results</h2><ul id="notes"></ul></section>
 <div class="split"><section><h2>Result</h2><p>Click a field to see what it means. Green notes are added by this page, in London time.</p>
-<input id="find" type="search" aria-label="Show only lines that contain" placeholder="Show only lines that contain…"><pre id="result"></pre></section>
+<input id="find" type="search" aria-label="Show only lines that contain" placeholder="Show only lines that contain…"><div class="folds"><button id="shut">Close all</button><button id="open">Open all</button></div><pre id="result"></pre></section>
 <section><h2>Field guide</h2><p id="source"></p>
 <input id="findfield" type="search" aria-label="Find a field" placeholder="Find a field or a word in its description…"><p id="place" role="status"></p><div id="guide"></div></section></div>
 </main>
@@ -75,7 +81,7 @@ const NOTES = {
 const $ = id => document.getElementById(id), ZONE = "Europe/London";
 const full = new Intl.DateTimeFormat("en-GB", {timeZone: ZONE, weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"});
 const day = new Intl.DateTimeFormat("en-GB", {timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric"});
-let rows = [], at = 0, lines = [], docs = {}, fields = {};
+let rows = [], at = 0, lines = [], docs = {}, fields = {}, closed = new Set();
 
 function hint(key, value, app) {
   const s = String(value);
@@ -98,25 +104,50 @@ function render(o, app) {
       const list = Array.isArray(v), kids = Object.entries(v), [a, b] = list ? "[]" : "{}";
       const count = list ? v.length + (v.length === 1 ? " item" : " items") : "";
       if (!kids.length) { out.push([head + a + b + tail, "", path, count]); return; }
-      out.push([head + a, "", path, count]);
+      const open = [head + a, "", path, count];
+      out.push(open);
       kids.forEach(([k, x], i) => walk(x, list ? null : k, pad + "  ", i < kids.length - 1 ? "," : "",
         list ? path + "[]" : (path ? path + "." : "") + (/^\d{4}-\d\d-\d\d$/.test(k) ? "<date>" : k.includes(".") ? "<id>" : k)));
-      out.push([pad + b + tail, "", ""]);
+      open.push(out.push([pad + b + tail, "", ""]) - 1);
     } else out.push([head + JSON.stringify(v) + tail, v === null || typeof v === "boolean" ? "" : hint(key || "", v, app), path]);
   })(o, null, "", "", "");
   return out;
 }
 function draw() {
-  const q = $("find").value.trim().toLowerCase(), pre = $("result");
+  const q = $("find").value.trim().toLowerCase(), pre = $("result"), top = pre.scrollTop;
+  const on = pre.querySelector(".on"), path = on && on.dataset.path;
   pre.replaceChildren();
-  for (const [text, note, path, count] of lines) {
+  for (let i = 0; i < lines.length; i++) {
+    const [text, note, path, count, end] = lines[i];
     if (q && !(text + " " + note).toLowerCase().includes(q)) continue;
-    const line = make("span", "line", text);
+    // A search looks inside closed parts too.
+    const shut = !q && closed.has(i);
+    const line = make("span", "line", shut ? text + " … " + lines[end][0].trim() : text);
+    if (end && !q) {
+      const b = make("button", "fold");
+      b.dataset.i = i; b.setAttribute("aria-expanded", !shut);
+      b.setAttribute("aria-label", (shut ? "Open " : "Close ") + (path || "the result"));
+      line.prepend(b);
+    }
     if (count) line.append("  ", make("span", "count", count));
     if (note) line.append("  ", make("mark", "", note));
+    line.dataset.i = i;
     if (fields[path]) { line.classList.add("known"); line.dataset.path = path; line.title = fields[path].text; }
     pre.append(line);
+    if (shut) i = end;
   }
+  if (path) pre.querySelectorAll(".known").forEach(e => { if (e.dataset.path === path) e.classList.add("on"); });
+  pre.scrollTop = top;
+}
+function fold(i) {
+  if (!closed.delete(i)) closed.add(i);
+  draw();
+  $("result").querySelector(`.fold[data-i="${i}"]`).focus({preventScroll: true});
+}
+function foldAll(shut) {
+  closed = new Set();
+  if (shut) lines.forEach((l, i) => { if (i && l[4]) closed.add(i); });
+  $("find").value = ""; draw(); $("result").scrollTop = 0;
 }
 function make(tag, cls, text) {
   const e = document.createElement(tag);
@@ -163,13 +194,12 @@ function highlight(path) {
 // From the guide to the result. Clicking the same field again goes to its next place.
 let shown = "", turn = 0;
 function locate(path) {
-  const places = () => [...$("result").querySelectorAll(".known")].filter(e => e.dataset.path === path);
-  if (!places().length && $("find").value) { $("find").value = ""; draw(); }
-  const all = places();
+  const all = lines.flatMap((l, i) => l[2] === path ? [i] : []);
   if (!all.length) return;
   turn = path === shown ? (turn + 1) % all.length : 0; shown = path;
-  highlight(path);
-  const line = all[turn], box = $("result");
+  for (const c of [...closed]) if (c < all[turn] && all[turn] <= lines[c][4]) closed.delete(c);
+  $("find").value = ""; draw(); highlight(path);
+  const line = $("result").querySelector(`.line[data-i="${all[turn]}"]`), box = $("result");
   line.classList.add("at");
   box.scrollTop += line.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 3;
   const top = box.getBoundingClientRect().top;
@@ -201,7 +231,7 @@ function show(i) {
   $("find").value = ""; $("findfield").value = "";
   const d = docs[r.action]; fields = d ? d.fields : {};
   $("source").textContent = d ? `From the provider's API spec (${d.version}). Click a field to find it in the result.` : "";
-  lines = render(JSON.parse(r.result), app); draw(); drawGuide(); $("guide").scrollTop = 0; shown = ""; $("place").textContent = ""; $("result").scrollTop = 0; status(); scrollTo(0, 0);
+  closed = new Set(); $("result").replaceChildren(); lines = render(JSON.parse(r.result), app); draw(); drawGuide(); $("guide").scrollTop = 0; shown = ""; $("place").textContent = ""; $("result").scrollTop = 0; status(); scrollTo(0, 0);
 }
 // Saves run one at a time, so that an older one can't overwrite a newer one.
 let queue = Promise.resolve();
@@ -231,7 +261,8 @@ document.querySelectorAll(".answer").forEach(b => b.onclick = () => choose(b.dat
 $("comment").onchange = () => save({comment: $("comment").value});
 $("find").oninput = draw; $("findfield").oninput = drawGuide;
 $("guide").onclick = e => { const f = e.target.closest(".field.here"); if (f && !String(getSelection())) locate(f.dataset.path); };
-$("result").onclick = e => { const l = e.target.closest(".known"); if (l && !String(getSelection())) pick(l.dataset.path); };
+$("shut").onclick = () => foldAll(true); $("open").onclick = () => foldAll(false);
+$("result").onclick = e => { const b = e.target.closest(".fold"); if (b) return fold(+b.dataset.i); const l = e.target.closest(".known"); if (l && !String(getSelection())) pick(l.dataset.path); };
  $("prev").onclick = () => show(at - 1); $("next").onclick = () => show(at + 1); $("todo").onclick = todo;
 document.onkeydown = e => {
   if (e.target.tagName === "INPUT" || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
