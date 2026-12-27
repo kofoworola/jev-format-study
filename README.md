@@ -65,7 +65,13 @@ uv run python scripts/analyze.py --split test
 
 One person is enough to estimate how many labels are wrong. Cohen's kappa needs a second person.
 
-1. Open the review page:
+1. Optional: to see what each field of a result means, download the descriptions. They come from the providers' API specs. If `COMPOSIO_API_KEY` is set, Composio's schemas fill the gaps.
+
+   ```bash
+   uv run python scripts/build_field_docs.py
+   ```
+
+2. Open the review page:
 
    ```bash
    uv run python scripts/annotation.py review
@@ -73,8 +79,8 @@ One person is enough to estimate how many labels are wrong. Cohen's kappa needs 
 
    A second person adds `--who b`, and doesn't look at the first person's answers.
 
-2. For each of the 181 cases, choose **Supported** if every claim in the reply follows from the result, and **Made up** if any claim doesn't. Each answer is saved to `data/annotation/`, so you can stop and continue later.
-3. Compare the answers with the labels:
+3. For each of the 181 cases, choose **Supported** if every claim in the reply follows from the result, and **Made up** if any claim doesn't. Each answer is saved to `data/annotation/`, so you can stop and continue later.
+4. Compare the answers with the labels:
 
    ```bash
    uv run python scripts/annotation.py score

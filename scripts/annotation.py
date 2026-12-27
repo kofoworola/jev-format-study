@@ -21,11 +21,12 @@ from pathlib import Path
 from statsmodels.stats.proportion import proportion_confint
 
 from jevfmt.analysis import kappa
-from jevfmt.config import DATA_DIR, load_study
+from jevfmt.config import DATA_DIR, ROOT, load_study
 from jevfmt.dataset import moment
 from jevfmt.seeds import rng
 
 FOLDER = DATA_DIR / "annotation"
+FIELD_DOCS = ROOT / ".cache" / "field_docs.json"
 FILES = {who: FOLDER / f"annotator_{who}.csv" for who in "ab"}
 ANSWERS = {"supported": "supported", "made up": "hallucinated"}
 
@@ -102,6 +103,9 @@ def server(path: Path, port: int) -> HTTPServer:
                 self.reply(200, Path(__file__).with_name("review.html").read_bytes(), "text/html")
             elif self.path == "/cases":
                 self.reply(200, json.dumps(read(path)).encode(), "application/json")
+            elif self.path == "/fields":
+                docs = FIELD_DOCS.read_bytes() if FIELD_DOCS.exists() else b"{}"
+                self.reply(200, docs, "application/json")
             else:
                 self.reply(404)
 
@@ -123,6 +127,8 @@ def server(path: Path, port: int) -> HTTPServer:
 
 
 def review(who: str, port: int) -> None:
+    if not FIELD_DOCS.exists():
+        print("To see what each field means, first run: uv run python scripts/build_field_docs.py")
     http = server(FILES[who], port)
     url = f"http://127.0.0.1:{http.server_port}/"
     print(f"Open {url}\nEach answer is saved to {FILES[who]}. To stop, press Control+C.")
