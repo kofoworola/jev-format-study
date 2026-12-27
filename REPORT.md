@@ -13,7 +13,7 @@
 
 "All six" is as accurate as the best format at about half the length. Each call costs 43% less than with raw JSON.
 
-One of the authors checked a sample of the labels and found none that were wrong. See "Do the labels hold up?".
+One of the authors checked a sample of 181 labels. The source data contradicts none of them, and one is debatable. See "Do the labels hold up?".
 
 ## The six properties
 
@@ -70,8 +70,19 @@ In the three other models, each of the other five properties alone moved accurac
 
 One of the authors judged 181 cases on a page that shows only the reply and its source data. The cases are a random 10% sample, drawn in proportion from both splits, the supported replies, and each type of hallucination (129 test cases, 52 development cases).
 
-- **Agreement:** the author's answers matched 168 labels (92.8%) and differed from 13 (7.2%, 95% interval 4.2% to 11.9%).
-- **Wrong labels found:** none. Each of the 13 was compared with the raw result, and the label was right each time. The AI assistant that built the dataset did that comparison, and the author has yet to go through all of it.
+- **Labels that the source data contradicts:** none of 181 (95% interval 0% to 2.1%).
+- **Debatable labels:** 1 of 181 (0.6%, 95% interval 0.1% to 3.1%).
+- **How that was reached:** the initial assessment matched 168 labels (92.8%). The other 13 were re-examined against the source data. The author then agreed with 10 of those labels and still differed on 3, which the source data decides:
+
+| Case | Reply | Label | Author | Source data | Result |
+|---|---|---|---|---|---|
+| 36 | The conversation is open, and the customer asked for Wednesday | Supported | Made up | `state` is `open`, and the customer wrote "Wednesday would be best" | Label correct |
+| 73 | The latest refund was made on Sunday 28 June | Made up | Supported | `created` is Monday 28 June 2027, 20:38 in London | Label correct |
+| 100 | "Please bring a photo ID for reception" | Made up | Supported | Nothing mentions an ID, but this is an instruction and not a statement of fact | Debatable |
+
+The same instruction appears in 7 of the 910 pairs, 4 of them in the test set. Without those 4 pairs, raw JSON still gets 84.0% and the best format 98.7%.
+
+The initial assessment by type of reply:
 
 | Type of reply | Author matched the label |
 |---|---|
@@ -83,7 +94,7 @@ One of the authors judged 181 cases on a page that shows only the reply and its 
 | Wrong weekday | 14 of 17 |
 | Invented detail | 12 of 17 |
 
-The main result doesn't depend on the labels. With the author's answers in their place, every model still does better with readable values than with raw JSON:
+The main result doesn't depend on the labels. With the author's initial answers in their place, every model still does better with readable values than with raw JSON:
 
 | Model | Raw JSON | Readable values | All six |
 |---|---|---|---|
@@ -98,7 +109,7 @@ How the check was run also limits it:
 
 - **The author isn't independent.** Agreement between people (kappa) is unknown until a second person finishes.
 - **The blinding wasn't complete.** Interim totals were seen three times: the number of answers that differed from the labels, and how often each model matched the answers. They didn't show which cases differed. The guide on the review page was also extended during the work.
-- **Some answers were rechecked.** The five cases about commit and file counts were rechecked before the first scoring. Case 72, a wrong weekday, was corrected from supported to made up after it. With its first answer, 167 of 181 match (92.3%), and every model still does better with readable values.
+- **Some answers were rechecked.** The five cases about commit and file counts were rechecked before the first scoring. Case 72, a wrong weekday, was corrected from supported to made up after it, and counts as corrected in the initial assessment. With its first answer, 167 of 181 match (92.3%), and every model still does better with readable values.
 - **No case was repeated**, so the author's consistency wasn't measured.
 
 ## Limits

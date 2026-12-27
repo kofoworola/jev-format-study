@@ -2,6 +2,8 @@
 """Compares one annotator's answers with the labels and with the models' decisions.
 
 Writes the tables behind "Do the labels hold up?" in REPORT.md. It calls no model.
+If annotator_<letter>_initial.csv exists, the tables use those initial answers, and
+the final assessment is only counted.
 """
 
 import argparse
@@ -27,8 +29,18 @@ def main(who: str) -> None:
         str(rng(study.master_seed, "annotation number", c["id"]).randint(10**7, 10**8 - 1)): c
         for c in all_cases()
     }
+    given = read(FOLDER / f"annotator_{who}.csv")
+    initial = FOLDER / f"annotator_{who}_initial.csv"
+    if initial.exists():
+        left = [i for i, r in enumerate(given, 1)
+                if ANSWERS.get(r["answer"]) != cases[r["number"]]["label"]]  # fmt: skip
+        low, high = proportion_confint(len(left), len(given), method="wilson")
+        print(f"final assessment: {len(left)} differ, cases {left} "
+              f"({len(left) / len(given):.1%}, 95% interval {low:.1%} to {high:.1%})")  # fmt: skip
+        first = {r["number"]: r["answer"] for r in read(initial)}
+        given = [r | {"answer": first[r["number"]]} for r in given]
     rows = []
-    for position, r in enumerate(read(FOLDER / f"annotator_{who}.csv"), 1):
+    for position, r in enumerate(given, 1):
         if not r["answer"]:
             raise SystemExit(f"annotator_{who}.csv: case {position} has no answer yet")
         c = cases[r["number"]]
