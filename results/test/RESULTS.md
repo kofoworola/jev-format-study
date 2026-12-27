@@ -199,23 +199,41 @@ For supported drafts, this is the false alarm rate.
 | jev-1.16-20261216 | readable | 0.974 | 0.028 | 0.025 | 0.994 | 1.2e-40 | 0.255 | 0.036 |
 | jev-1.16-20261216 | split | 0.843 | 0.068 | 0.246 | 0.919 | 0.219 | 0.255 | 0.037 |
 | jev-1.16-20261216 | times | 0.842 | 0.072 | 0.243 | 0.918 | 0.581 | 0.255 | 0.039 |
+| gemini-decision-2-20261215 | clean | 0.919 | 0.114 | 0.048 | 0.980 | 0.092 | 0.272 | 0.073 |
+| gemini-decision-2-20261215 | clean+lines+readable+split+implied+times | 0.980 | 0.026 | 0.014 | 0.996 | 9.9e-25 | 0.270 | 0.079 |
+| gemini-decision-2-20261215 | implied | 0.926 | 0.091 | 0.057 | 0.978 | 0.006 | 0.277 | 0.166 |
+| gemini-decision-2-20261215 | lines | 0.910 | 0.129 | 0.051 | 0.978 | 1.000 | 0.274 | 0.146 |
 | gemini-decision-2-20261215 | raw | 0.909 | 0.128 | 0.054 | 0.978 | 1.000 | 0.274 | 0.159 |
 | gemini-decision-2-20261215 | readable | 0.970 | 0.045 | 0.015 | 0.992 | 1.8e-15 | 0.274 | 0.156 |
+| gemini-decision-2-20261215 | split | 0.908 | 0.131 | 0.054 | 0.978 | 0.500 | 0.273 | 0.159 |
+| gemini-decision-2-20261215 | times | 0.908 | 0.132 | 0.051 | 0.978 | 1.000 | 0.270 | 0.168 |
+| gpt-6-luna-decisions-20261006 | clean | 0.763 | 0.343 | 0.131 | 0.845 | 0.051 | 0.284 | 0.071 |
+| gpt-6-luna-decisions-20261006 | clean+lines+readable+split+implied+times | 0.856 | 0.208 | 0.080 | 0.919 | 2.0e-20 | 0.282 | 0.078 |
+| gpt-6-luna-decisions-20261006 | implied | 0.741 | 0.389 | 0.129 | 0.837 | 0.881 | 0.284 | 0.151 |
+| gpt-6-luna-decisions-20261006 | lines | 0.727 | 0.409 | 0.137 | 0.829 | 0.139 | 0.282 | 0.136 |
 | gpt-6-luna-decisions-20261006 | raw | 0.743 | 0.369 | 0.145 | 0.837 | 1.000 | 0.294 | 0.145 |
 | gpt-6-luna-decisions-20261006 | readable | 0.842 | 0.238 | 0.077 | 0.915 | 2.8e-20 | 0.294 | 0.146 |
+| gpt-6-luna-decisions-20261006 | split | 0.742 | 0.372 | 0.143 | 0.836 | 1.000 | 0.294 | 0.145 |
+| gpt-6-luna-decisions-20261006 | times | 0.741 | 0.375 | 0.143 | 0.834 | 0.701 | 0.294 | 0.151 |
+| nemotron-3.5-decision-8b-20261208 | clean | 0.792 | 0.095 | 0.320 | 0.872 | 0.336 | 0.385 | 0.034 |
+| nemotron-3.5-decision-8b-20261208 | clean+lines+readable+split+implied+times | 0.915 | 0.006 | 0.163 | 0.988 | 2.1e-32 | 0.385 | 0.036 |
+| nemotron-3.5-decision-8b-20261208 | implied | 0.808 | 0.072 | 0.312 | 0.892 | 0.305 | 0.394 | 0.077 |
+| nemotron-3.5-decision-8b-20261208 | lines | 0.798 | 0.091 | 0.314 | 0.869 | 0.916 | 0.393 | 0.064 |
 | nemotron-3.5-decision-8b-20261208 | raw | 0.799 | 0.102 | 0.300 | 0.873 | 1.000 | 0.395 | 0.074 |
 | nemotron-3.5-decision-8b-20261208 | readable | 0.885 | 0.058 | 0.172 | 0.960 | 2.3e-24 | 0.344 | 0.073 |
+| nemotron-3.5-decision-8b-20261208 | split | 0.799 | 0.102 | 0.300 | 0.873 | 1.000 | 0.394 | 0.074 |
+| nemotron-3.5-decision-8b-20261208 | times | 0.796 | 0.103 | 0.305 | 0.874 | 0.289 | 0.410 | 0.078 |
 
-## LLM judge, on part of the development set
+## LLM judge, on part of the test set
 
-80 cases: 4 pairs from each action. Judge: `openai/gpt-6.2-sol-20261117`.
+200 cases: 4 pairs from each action. Judge: `openai/gpt-6.2-sol-20261117`.
 
 | who | format | accuracy | fpr | fnr | auroc | accuracy 95% | median_seconds | usd_per_1000 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| LLM judge | raw | 0.963 | 0.075 | 0.000 | 1.000 | 0.925–1.000 | 0.950 | 3.688 |
-| LLM judge | lines+readable+implied | 0.988 | 0.025 | 0.000 | 1.000 | 0.963–1.000 | 0.903 | 3.335 |
-| Jev | raw | 0.912 | 0.000 | 0.175 | 0.941 | 0.850–0.963 | 0.251 | 0.039 |
-| Jev | lines+readable+implied | 1.000 | 0.000 | 0.000 | 1.000 | 1.000–1.000 | 0.256 | 0.036 |
+| LLM judge | raw | 0.960 | 0.060 | 0.020 | 0.966 | 0.930–0.985 | 1.042 | 2.691 |
+| LLM judge | lines+readable+implied | 0.985 | 0.030 | 0.000 | 1.000 | 0.965–1.000 | 1.042 | 2.552 |
+| Jev | raw | 0.845 | 0.090 | 0.220 | 0.925 | 0.800–0.890 | 0.255 | 0.030 |
+| Jev | lines+readable+implied | 0.975 | 0.020 | 0.030 | 0.995 | 0.950–0.995 | 0.256 | 0.029 |
 
 ## Code check of dates and times
 

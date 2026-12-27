@@ -78,7 +78,7 @@ Without `--live`, the runner prints a sample and calls nothing. With it, the run
 uv run python scripts/run_models.py --split test --live
 ```
 
-To finish the two comparisons that the test set lacks, first raise `budget_usd` and commit the change. Then run the same command with `--formats compared` and `--model` set to a comparison model, or with `--pairs-per-action 4`, `--formats raw,lines+readable+implied`, and the judge model.
+To run another model, add `--model`. The three comparison models used `--formats compared`. The judge used `--pairs-per-action 4 --formats raw,lines+readable+implied`.
 
 ## Rebuild the fixtures
 

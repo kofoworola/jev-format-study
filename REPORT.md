@@ -49,12 +49,14 @@ The gain isn't only about weekdays. Without the wrong-weekday cases, readable va
 - **Apps that weren't used in development:** yes. In Cal.com, Paddle, and Intercom, readable values add 14.8 points (+10.0 to +19.6). An agent that saw only the API docs wrote their formatting rules.
 - **Other decision models:** yes, for all three.
 
-| Model | Raw JSON | Readable values |
-|---|---|---|
-| Jev 1.16 | 84.0% | 97.4% |
-| Gemini Decision 2 | 90.9% | 97.0% |
-| Nemotron 3.5 Decision 8B | 79.9% | 88.5% |
-| GPT-6 Luna Decisions | 74.3% | 84.2% |
+| Model | Raw JSON | Readable values | All six |
+|---|---|---|---|
+| Jev 1.16 | 84.0% | 97.4% | 98.6% |
+| Gemini Decision 2 | 90.9% | 97.0% | 98.0% |
+| Nemotron 3.5 Decision 8B | 79.9% | 88.5% | 91.5% |
+| GPT-6 Luna Decisions | 74.3% | 84.2% | 85.6% |
+
+In the three other models, each of the other five properties alone moved accuracy by 2 points or less, up or down.
 
 - **Other combinations:** yes. All 32 formats with readable values (97.2% or more) beat all 32 without them (85.2% or less).
 - **Other thresholds:** yes. Every readable format beats raw JSON at each threshold from 0.05 to 0.95. Tuning the threshold on the development set changed no format by more than 2.3 points.
@@ -62,7 +64,7 @@ The gain isn't only about weekdays. Without the wrong-weekday cases, readable va
 ## Baselines
 
 - **Code check:** comparing dates and times in code gives no false alarms, and gets 98.7% of the supported drafts and time errors right. Jev gets 98.5% of them with its best format. The code can't see any other kind of error.
-- **LLM judge:** GPT-6.2 Sol ran only on the development set. On raw JSON it got 94.8% of 520 cases right, where Jev got 83.3%. It costs about 100 times as much per call and takes about four times as long. With the best format, the two are level on an 80-case subset (98.8% and 100%).
+- **LLM judge:** on 200 test cases, GPT-6.2 Sol got 96.0% right with raw JSON, where Jev got 84.5% (McNemar, p = 3e-05, exploratory). With the best format, the sample shows no clear difference: 98.5% for the judge and 97.5% for Jev (p = 0.69). The judge costs about 90 times as much per call and takes about four times as long.
 
 ## Limits
 
@@ -75,10 +77,11 @@ The gain isn't only about weekdays. Without the wrong-weekday cases, readable va
 
 ## Deviations from the plan
 
-[ANALYSIS_PLAN.md](ANALYSIS_PLAN.md) was committed before the test run. The account's credit then ran low, and two things changed before any test score was read:
+[ANALYSIS_PLAN.md](ANALYSIS_PLAN.md) was committed before the test run. All the planned comparisons have run, but not in one go:
 
-- The three other decision models ran on two formats of the test set instead of eight. All eight ran on the development set.
-- The LLM judge didn't run on the test set.
+- The account's credit ran low during the first test run. The LLM judge and six of the eight formats for the three other decision models ran later, after the first test results had been read. Their cases, formats, models, and threshold are the ones in the plan.
+- For the later runs, `budget_usd` in `config/study.yaml` went from 12 to 14. No other setting changed.
+- `scripts/analyze.py` changed after the first test run, to handle the missing runs and then to include them. Jev's results didn't change.
 
 The check without debatable labels was added after the results were known.
 
@@ -86,4 +89,4 @@ The check without debatable labels was added after the results were known.
 
 - [results/test/RESULTS.md](results/test/RESULTS.md): every table, including breakdowns by app, action, error type, and wrapper
 - `results/test/formats.csv`: all 64 formats
-- `results/calls/`: one line for each model call. The study cost $9.42.
+- `results/calls/`: one line for each model call. The study cost $12.06.
