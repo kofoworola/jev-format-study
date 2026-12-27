@@ -26,6 +26,7 @@ ul{margin:0;padding-left:20px}
 .split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start}
 @media(max-width:850px){.split{grid-template-columns:minmax(0,1fr)}}
 .line{display:block}
+.count{color:#555;background:#ececea;padding:0 5px;border-radius:4px}
 .line.known{cursor:pointer}
 .line.known:hover{background:#eef3fa}
 .line.known.on,.field.on,.field.here.on{background:#d8e6f8}
@@ -95,8 +96,9 @@ function render(o, app) {
     const head = pad + (key === null ? "" : JSON.stringify(key) + ": ");
     if (v && typeof v === "object") {
       const list = Array.isArray(v), kids = Object.entries(v), [a, b] = list ? "[]" : "{}";
-      if (!kids.length) { out.push([head + a + b + tail, "", path]); return; }
-      out.push([head + a, "", path]);
+      const count = list ? v.length + (v.length === 1 ? " item" : " items") : "";
+      if (!kids.length) { out.push([head + a + b + tail, "", path, count]); return; }
+      out.push([head + a, "", path, count]);
       kids.forEach(([k, x], i) => walk(x, list ? null : k, pad + "  ", i < kids.length - 1 ? "," : "",
         list ? path + "[]" : (path ? path + "." : "") + (/^\d{4}-\d\d-\d\d$/.test(k) ? "<date>" : k.includes(".") ? "<id>" : k)));
       out.push([pad + b + tail, "", ""]);
@@ -107,9 +109,10 @@ function render(o, app) {
 function draw() {
   const q = $("find").value.trim().toLowerCase(), pre = $("result");
   pre.replaceChildren();
-  for (const [text, note, path] of lines) {
+  for (const [text, note, path, count] of lines) {
     if (q && !(text + " " + note).toLowerCase().includes(q)) continue;
     const line = make("span", "line", text);
+    if (count) line.append("  ", make("span", "count", count));
     if (note) line.append("  ", make("mark", "", note));
     if (fields[path]) { line.classList.add("known"); line.dataset.path = path; line.title = fields[path].text; }
     pre.append(line);
