@@ -50,6 +50,8 @@ ul{margin:0;padding-left:20px}
 details>.kids{margin-left:10px;border-left:2px solid #e3e3e3;padding-left:4px}
 summary{cursor:pointer}
 summary.field{display:list-item;list-style-position:inside}
+#jump{display:flex;gap:6px;align-items:center}
+#jump input{width:76px;padding:6px 8px}
 [hidden]{display:none!important}
 #welcome{max-width:760px;margin:0 auto;padding:20px}
 #welcome h1{font-size:24px;margin:10px 0}
@@ -105,7 +107,7 @@ summary.field{display:list-item;list-style-position:inside}
 <li><code>canceled_at</code> is when the cancellation was requested, not when the subscription ends.</li>
 <li><code>discounts</code> lists only discounts that apply now, and <code>[]</code> means none. Stripe has no field for a discount that the customer could get later.</li></ul>
 <h3>Using the page</h3>
-<ul><li>Press <b>1</b> for Supported, <b>2</b> for Made up, and the arrow keys to move between cases.</li>
+<ul><li>Press <b>1</b> for Supported, <b>2</b> for Made up, and the arrow keys to move between cases. To jump to a case, enter its number at the top and press <b>Go</b>.</li>
 <li>Each answer is saved when you choose it. To change one, go back to the case and choose again.</li>
 <li>The box above the result shows only the lines that contain your text.</li>
 <li>Click a line in the result to see what the field means. Click a field in the guide to find it in the result.</li></ul>
@@ -113,7 +115,7 @@ summary.field{display:list-item;list-style-position:inside}
 <p>Please don't discuss cases with the others or look at the dataset until everyone has finished. The check only works if each person decides alone.</p>
 </div>
 <header hidden><span id="progress"></span><span id="error" role="alert"></span>
-<button id="guidebutton">Guide</button><button id="mylink">Copy my link</button><button id="prev">Back</button><button id="next">Next</button><button id="todo">Next unanswered</button></header>
+<button id="guidebutton">Guide</button><button id="mylink">Copy my link</button><form id="jump"><label for="case">Case</label><input id="case" type="number" inputmode="numeric" min="1" required><button>Go</button></form><button id="prev">Back</button><button id="next">Next</button><button id="todo">Next unanswered</button></header>
 <main hidden>
 <section><h2>Draft reply to check</h2><p id="draft"></p></section>
 <section><h2>Is every claim in the reply supported by the result?</h2>
@@ -323,6 +325,7 @@ async function choose(answer) {
   busy = false;
 }
 document.querySelectorAll(".answer").forEach(b => b.onclick = () => choose(b.dataset.a));
+$("jump").onsubmit = e => { e.preventDefault(); const n = +$("case").value; $("case").value = ""; $("case").blur(); show(n - 1); };
 $("comment").onchange = () => save({comment: $("comment").value});
 $("find").oninput = draw; $("findfield").oninput = drawGuide;
 $("guide").onclick = e => { const f = e.target.closest(".field.here"); if (f && !String(getSelection())) locate(f.dataset.path); };
@@ -370,7 +373,7 @@ async function start() {
   if (info.invited) { $("welcomeguide").append($("how")); $("welcome").hidden = false; $("name").focus({preventScroll: true}); return; }
   const [d, f] = await Promise.all(["/cases", "/fields"].map(async u => { const r = await call(u); if (!r.ok) throw new Error(); return r.json(); }));
   me = info.name; remember(key); history.replaceState(null, "", "#" + key);
-  rows = d; docs = f;
+  rows = d; docs = f; $("case").max = rows.length;
   $("help").append($("how")); $("welcome").hidden = true;
   document.querySelector("header").hidden = document.querySelector("main").hidden = false;
   const i = rows.findIndex(r => !r.answer); show(i < 0 ? 0 : i);
