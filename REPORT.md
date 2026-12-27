@@ -97,10 +97,9 @@ For Jev, readable values fixed 25 cases and broke 4 (McNemar, p = 0.0001), and a
 How the check was run also limits it:
 
 - **The author isn't independent.** Agreement between people (kappa) is unknown until a second person finishes.
-- **The blinding wasn't complete.** During the work, the author saw the number of disagreements and the models' totals three times, but not which cases differed. The author also asked the assistant how to read some fields and cases, and got general rules rather than answers.
-- **Some answers were rechecked.** After learning that pull request results include commit and file counts, the author went back over all five cases that mention them, before seeing any labels.
+- **The blinding wasn't complete.** Interim totals were seen three times: the number of answers that differed from the labels, and how often each model matched the answers. They didn't show which cases differed. The guide on the review page was also extended during the work.
+- **Some answers were rechecked.** The five cases about commit and file counts were rechecked before any label was shown. Case 72, a wrong weekday, was corrected from supported to made up after the first scoring, when the list of differing cases had been shown. With its first answer, 167 of 181 match (92.3%), and every model still does better with readable values.
 - **No case was repeated**, so the author's consistency wasn't measured.
-- **One answer was corrected after the first scoring.** The author rechecked case 72, a wrong weekday, and changed the answer from supported to made up. By then the list of differing cases had been shown. With the first answer, 167 of 181 match (92.3%), and every model still does better with readable values.
 
 ## Limits
 
