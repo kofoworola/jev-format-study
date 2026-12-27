@@ -16,6 +16,8 @@ button:disabled{opacity:.4}
 .answer{font-weight:600;padding:10px 20px;margin-right:8px}
 .answer[aria-pressed=true]{background:#1c5fb0;color:#fff;border-color:#1c5fb0}
 input{font:inherit;padding:7px 10px;border:1px solid #999;border-radius:6px;width:100%}
+#place{margin:8px 0 0;color:#555;font-size:13px}
+#place:empty{display:none}
 #comment{margin-top:10px}
 pre{margin:10px 0 0;font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:65vh;overflow:auto}
 mark{background:#e3f0e4;color:#17531f;padding:0 5px;border-radius:4px}
@@ -26,8 +28,12 @@ ul{margin:0;padding-left:20px}
 .line{display:block}
 .line.known{cursor:pointer}
 .line.known:hover{background:#eef3fa}
-.line.known.on,.field.on{background:#d8e6f8}
+.line.known.on,.field.on,.field.here.on{background:#d8e6f8}
+.line.known.at{background:#a9c9f0}
+#result{position:relative}
 #guide{max-height:65vh;overflow:auto;margin-top:10px;font-size:14px;line-height:1.45;position:relative}
+.field.here{cursor:pointer}
+.field.here:hover{background:#eef3fa}
 .field{padding:7px 8px;border-top:1px solid #eee}
 .field code{font:600 13px ui-monospace,monospace;overflow-wrap:anywhere}
 .field small{color:#666;font-size:12px;margin-left:6px}
@@ -50,7 +56,7 @@ summary.field{display:list-item;list-style-position:inside}
 <div class="split"><section><h2>Result</h2><p>Click a field to see what it means. Green notes are added by this page, in London time.</p>
 <input id="find" type="search" aria-label="Show only lines that contain" placeholder="Show only lines that contain…"><pre id="result"></pre></section>
 <section><h2>Field guide</h2><p id="source"></p>
-<input id="findfield" type="search" aria-label="Find a field" placeholder="Find a field or a word in its description…"><div id="guide"></div></section></div>
+<input id="findfield" type="search" aria-label="Find a field" placeholder="Find a field or a word in its description…"><p id="place" role="status"></p><div id="guide"></div></section></div>
 </main>
 <script>
 const NOTES = {
@@ -126,6 +132,7 @@ function drawGuide() {
   const entry = (p, tag, name) => {
     const f = fields[p], e = make(tag, "field");
     e.dataset.path = p;
+    if (here.has(p)) { e.classList.add("here"); e.title = "Show this field in the result"; }
     e.append(make("code", "", name), make("small", "", (f.type || "null") + (here.has(p) ? "" : " · not in this result") + (f.from ? " · described by " + f.from : "")));
     e.append(make("div", "", f.text || "No description published."));
     if (f.enum.length) e.append(make("div", "values", "Values: " + f.enum.slice(0, 20).join(", ") + (f.enum.length > 20 ? ", …" : "")));
@@ -146,10 +153,30 @@ function drawGuide() {
     }
   })("", guide);
 }
+function highlight(path) {
+  document.querySelectorAll(".on, .at").forEach(e => e.classList.remove("on", "at"));
+  document.querySelectorAll("[data-path]").forEach(e => { if (e.dataset.path === path) e.classList.add("on"); });
+}
+// From the guide to the result. Clicking the same field again goes to its next place.
+let shown = "", turn = 0;
+function locate(path) {
+  const places = () => [...$("result").querySelectorAll(".known")].filter(e => e.dataset.path === path);
+  if (!places().length && $("find").value) { $("find").value = ""; draw(); }
+  const all = places();
+  if (!all.length) return;
+  turn = path === shown ? (turn + 1) % all.length : 0; shown = path;
+  highlight(path);
+  const line = all[turn], box = $("result");
+  line.classList.add("at");
+  box.scrollTop += line.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 3;
+  const top = box.getBoundingClientRect().top;
+  if (top < 60 || top > innerHeight - 200) scrollBy(0, top - 200);
+  $("place").textContent = all.length > 1 ? `Place ${turn + 1} of ${all.length}. Click the field again for the next one.` : "";
+}
+// From the result to the guide.
 function pick(path) {
   if ($("findfield").value) { $("findfield").value = ""; drawGuide(); }
-  document.querySelectorAll(".on").forEach(e => e.classList.remove("on"));
-  document.querySelectorAll("[data-path]").forEach(e => { if (e.dataset.path === path) e.classList.add("on"); });
+  highlight(path); shown = ""; $("place").textContent = "";
   const e = $("guide").querySelector(".on");
   if (!e) return;
   for (let d = e.parentElement; d && d.id !== "guide"; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
@@ -170,8 +197,8 @@ function show(i) {
   $("notes").replaceChildren(...(NOTES[app] || []).map(t => { const li = document.createElement("li"); li.textContent = t; return li; }));
   $("find").value = ""; $("findfield").value = "";
   const d = docs[r.action]; fields = d ? d.fields : {};
-  $("source").textContent = d ? `What each field means, from the provider's API spec (${d.version}).` : "";
-  lines = render(JSON.parse(r.result), app); draw(); drawGuide(); $("guide").scrollTop = 0; $("result").scrollTop = 0; status(); scrollTo(0, 0);
+  $("source").textContent = d ? `From the provider's API spec (${d.version}). Click a field to find it in the result.` : "";
+  lines = render(JSON.parse(r.result), app); draw(); drawGuide(); $("guide").scrollTop = 0; shown = ""; $("place").textContent = ""; $("result").scrollTop = 0; status(); scrollTo(0, 0);
 }
 // Saves run one at a time, so that an older one can't overwrite a newer one.
 let queue = Promise.resolve();
@@ -200,6 +227,7 @@ async function choose(answer) {
 document.querySelectorAll(".answer").forEach(b => b.onclick = () => choose(b.dataset.a));
 $("comment").onchange = () => save({comment: $("comment").value});
 $("find").oninput = draw; $("findfield").oninput = drawGuide;
+$("guide").onclick = e => { const f = e.target.closest(".field.here"); if (f && !String(getSelection())) locate(f.dataset.path); };
 $("result").onclick = e => { const l = e.target.closest(".known"); if (l && !String(getSelection())) pick(l.dataset.path); };
  $("prev").onclick = () => show(at - 1); $("next").onclick = () => show(at + 1); $("todo").onclick = todo;
 document.onkeydown = e => {
