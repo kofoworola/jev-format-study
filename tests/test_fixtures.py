@@ -5,7 +5,7 @@ from decimal import Decimal
 
 import pytest
 
-from jevfmt.config import FIXTURES_DIR, load_actions, load_specs
+from jevfmt.config import FIXTURES_DIR, SCHEMAS_DIR, load_actions, load_specs
 from jevfmt.schema import load_schema, problems
 
 ACTIONS = {a.action: a for a in load_actions().actions}
@@ -66,6 +66,8 @@ def test_path_matches_contents(path):
 @every_fixture
 def test_matches_published_structure(path):
     action = ACTIONS[FIXTURES[path]["action"]]
+    if action.app == "hubspot" and not (SCHEMAS_DIR / "hubspot").exists():
+        pytest.skip("to test this, run build_schemas.py --app hubspot")
     assert problems(FIXTURES[path]["response"], load_schema(action.app, action.action)) == []
 
 

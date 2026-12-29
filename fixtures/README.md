@@ -13,4 +13,4 @@ Each file holds:
 | `based_on` | Whether it starts from the provider's example or only from its schema |
 | `response` | The app's own API response |
 
-The fixtures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), except for the parts taken from a provider's example. Those keep the license that [SOURCES.md](SOURCES.md) lists for their spec.
+The fixtures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), except for the parts taken from a provider's example. Those keep the provider's license, which [THIRD_PARTY.md](../THIRD_PARTY.md) lists.

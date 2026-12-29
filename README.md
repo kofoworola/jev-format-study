@@ -49,6 +49,12 @@ You need [uv](https://docs.astral.sh/uv/). To run the experiment itself, you als
    uv run pytest
    ```
 
+   The tests that check HubSpot's results against its schemas need files that this repository can't include. To run those too, first build the files. This downloads HubSpot's specs from GitHub, and needs no API key.
+
+   ```bash
+   uv run python scripts/build_schemas.py --app hubspot
+   ```
+
 ## Costs
 
 Scripts that call outside services do a dry run on at most five cases by default, and call nothing. To make real calls, which can cost money, add `--live`.
@@ -133,7 +139,8 @@ The fixtures are already in the repository, so you only need this after you chan
 | `config/study.yaml` | Models, seed, timezone, threshold, dataset size, and runner limits |
 | `config/actions.yaml` | The mocked actions, and which apps are held out |
 | `config/specs.yaml` | The published API specs that the mocks follow |
-| `schemas/` | The response structure of each action, extracted from those specs |
+| `schemas/` | The response structure of each action, extracted from those specs. HubSpot's aren't included |
+| `licenses/` | The licenses of the providers' material |
 | `fixtures/` | Mock action results, built from each app's published API documentation |
 | `data/` | Labelled cases, splits, and annotation files |
 | `results/` | Call logs, tables, and figures |
@@ -149,4 +156,6 @@ The fixtures are already in the repository, so you only need this after you chan
 
 ## License
 
-The code is under the [MIT License](LICENSE). The contents of `fixtures/`, `data/`, and `results/` are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Code:** the [MIT License](LICENSE).
+- **`fixtures/`, `data/`, and `results/`:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), except for the parts that come from an API provider.
+- **`schemas/`, and the parts that come from an API provider:** the provider's own terms. Neither license above covers them. [THIRD_PARTY.md](THIRD_PARTY.md) lists each provider.

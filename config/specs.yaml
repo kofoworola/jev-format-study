@@ -41,19 +41,19 @@ hubspot_tickets:
   url: https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/93455bc0131abe179e1c28d58963567406887e6e/PublicApiSpecs/CRM/Tickets/Rollouts/424/v3/tickets.json
   format: openapi
   version: v3
-  license: not stated
+  license: proprietary, not licensed for external use
   sha256: 6c7722cead686117a66a85b256b8c3aa327c3ec4580d1208e3f71462eb3aee6c
 hubspot_contacts:
   url: https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/93455bc0131abe179e1c28d58963567406887e6e/PublicApiSpecs/CRM/Contacts/Rollouts/424/v3/contacts.json
   format: openapi
   version: v3
-  license: not stated
+  license: proprietary, not licensed for external use
   sha256: 541eb5c6d0d43497138cff22ceb7e30c331cd1d9fa3c00a0f82296b142f73bde
 hubspot_deals:
   url: https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/93455bc0131abe179e1c28d58963567406887e6e/PublicApiSpecs/CRM/Deals/Rollouts/424/v3/deals.json
   format: openapi
   version: v3
-  license: not stated
+  license: proprietary, not licensed for external use
   sha256: a35b4aa35ee91a1ff50ebba93cba52ebf2fab0fa44c7340e678508012a949a67
 zendesk:
   url: https://developer.zendesk.com/zendesk/oas.yaml

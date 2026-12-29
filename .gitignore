@@ -8,3 +8,5 @@ __pycache__/
 .ruff_cache/
 .DS_Store
 .cache/
+# HubSpot doesn't license its specs for external use. build_schemas.py makes these.
+schemas/hubspot/

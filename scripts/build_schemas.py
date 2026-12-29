@@ -1,11 +1,13 @@
 """Extracts one JSON Schema per action from the published API specs.
 
-    uv run python scripts/build_schemas.py [--from-dir DIR] [--accept-changes]
+    uv run python scripts/build_schemas.py [--app APP] [--from-dir DIR] [--accept-changes]
 
 Specs are downloaded to .cache/specs/ and checked against the SHA-256 in
 config/specs.yaml. The results go to schemas/, which is committed, so the
-fixtures can be tested offline. Only the keywords that constrain a response
-are kept; descriptions and examples are dropped.
+fixtures can be tested offline. HubSpot's are the exception: its specs aren't
+licensed for external use, so --app hubspot builds them on your computer. Only
+the keywords that constrain a response are kept; descriptions and examples are
+dropped.
 """
 
 import argparse
@@ -218,12 +220,17 @@ def main() -> None:
     parser.add_argument(
         "--accept-changes", action="store_true", help="use a spec whose SHA-256 has changed"
     )
+    apps = sorted({a.app for a in load_actions().actions})
+    parser.add_argument("--app", choices=apps, help="build the schemas of one app only")
     args = parser.parse_args()
+    actions = [a for a in load_actions().actions if args.app in (None, a.app)]
     args.from_dir.mkdir(parents=True, exist_ok=True)
 
     loaded = {}
     for name, spec in load_specs().items():
-        # Every source is fetched, including those only build_fixtures.py reads.
+        if args.app and name not in {a.spec for a in actions}:
+            continue
+        # Without --app, this also fetches the sources that only build_fixtures.py reads.
         file = args.from_dir / name
         if not file.exists():
             file.write_bytes(download(spec))
@@ -231,7 +238,7 @@ def main() -> None:
         if digest != spec.sha256 and not args.accept_changes:
             sys.exit(f"{name} has changed: its SHA-256 is now {digest}")
 
-    for action in load_actions().actions:
+    for action in actions:
         build = BUILDERS[load_specs()[action.spec].format]
         schema = build(loaded[action.spec], action.operation)
         if action.wrapped_in:
